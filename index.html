@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Know-It-All Teams</title>
-<meta name="claude:search" content="A team classroom quiz game for ages 11 to 13. Two to four teams take turns opening numbered tiles that hide questions from up to 20 school topics such as maths, physics, chemistry, biology and history, word scrambles, drag and drop sorting challenges and surprise power-ups, and the highest score wins. Bright turquoise board with cartoon monster mascots. Also known as a trivia board game, school review game or whiteboard team quiz.">
+<meta name="claude:search" content="A team classroom quiz game for Grades 1 to 12, matched to Cambridge stages. A cartoon cover page opens the game. Two to eight teams take turns opening numbered tiles that hide questions from up to 20 school topics such as maths, physics, chemistry, biology and history, word scrambles, drag and drop sorting challenges and surprise power-ups, and the highest score wins a victory screen with banner, confetti and music. Bright turquoise board with cartoon monster mascots. Also known as a trivia board game, school review game or whiteboard team quiz.">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#35c4bd,#0a3f45);--card:light-dark(#fff,#123239);--ink:light-dark(#0f2f37,#eefaf8);--red:light-dark(#d93a1e,#ff8468);--onred:light-dark(#fff,#2a0b04);--ok:light-dark(#0b7a45,#6fe0a3);--soft:light-dark(#dff5f3,#1d4d55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,16 +21,37 @@ main,header{width:min(1160px,100% - 32px);margin:auto}
 </style>
 </head><body>
 <style>
+#cover{position:fixed;inset:0;z-index:10;background:#35c4bd;color:#0f2f37;overflow:hidden auto;display:grid;grid-template-rows:auto minmax(0,1fr);text-align:center}
+#cover[hidden]{display:none}.ct{position:relative;z-index:2;padding:clamp(22px,6vh,64px) 16px 0;display:grid;gap:14px;justify-items:center}
+#cover h1{font-size:clamp(46px,10vw,104px);color:#fff;text-shadow:0 5px 0 #0f2f37,3px 0 0 #0f2f37,-3px 0 0 #0f2f37,0 -3px 0 #0f2f37}
+#cover p{font-size:clamp(18px,2.4vw,23px);font-weight:800;max-width:34em}
+.cb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cb button{font-size:22px;min-height:60px;padding:12px 30px;background:#fff;color:#0f2f37;border-color:#0f2f37;box-shadow:0 5px 0 #0f2f37}.cb button.go,.cb button.go:hover{background:#d93a1e;color:#fff;border-color:#0f2f37}.cb [hidden]{display:none}
+#rays{position:absolute;left:50%;top:70%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffffff2e 0 9deg,#0000 9deg 18deg);border-radius:50%;animation:turn 90s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+#scene{position:relative;min-height:230px;overflow:hidden}
+#scene>svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:max(100%,900px)}
+#crew{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:center;align-items:end;gap:clamp(0px,1vw,14px);padding:0 8px}#crew svg{width:clamp(40px,11.5%,140px);height:auto;animation:hop .8s infinite alternate ease-in-out}#crew svg:nth-child(even){animation-delay:-.4s}
+</style>
+<section id="cover" aria-label="Cover page"><div id="rays"></div><div class="ct"><h1>Know-It-All Teams</h1><p>The classroom quiz battle for Grades 1 to 12. Pick a tile, answer as a team and win the crown!</p><div class="cb"><button class="go" id="play">Play</button><button id="resume" hidden>Continue game</button></div></div>
+<div id="scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="600" cy="270" r="215" fill="#2378c4"/><path d="M430 170q50-80 140-88 24 18-4 38-38 10-32 42 26 18 2 44-34 4-30 38-40 6-52-28-30-10-24-46zM640 100q56-26 108 8 40 20 40 66-26 20-28 62-16 60-50 70-30-14-30-70-44-6-54-54-6-50 14-82z" fill="#7ccf5b"/><path d="M700 80a215 215 0 0 1-40 398q180-60 155-240-20-110-115-158z" fill="#0a2f66" opacity=".2"/><path d="M425 215q26-88 108-122" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+<g stroke="#0f2f37" stroke-width="5" stroke-linejoin="round"><path d="M225 250l60 132H165z" fill="#ffd98a"/><path d="M225 250l60 132h-44z" fill="#d99a3d"/>
+<path d="M905 210h50v56l50 96q8 20-14 20H869q-22 0-14-20l50-96z" fill="#e9fbff"/><path d="M880 318q26-12 50 0t50 0l24 46q6 18-13 18H869q-19 0-13-18z" fill="#d93a1e"/><path d="M896 210h68"/>
+<path d="M1050 300h100v26h-100z" fill="#b79cf5"/><path d="M1040 326h116v28h-116z" fill="#ffd53d"/><path d="M1052 354h100v28h-100z" fill="#ff8a5c"/>
+<path d="M70 200q40 40 40 110l-40 24-40-24q0-70 40-110z" fill="#fff"/><circle cx="70" cy="272" r="15" fill="#6db8ff"/><path d="M30 304l-20 44 34-18zM110 304l20 44-34-18z" fill="#d93a1e"/><path d="M56 334h28l-14 40z" fill="#ffd53d"/></g>
+<path d="M0 420v-52q300-44 600-14t600-10v76z" fill="#0b6b70"/></svg><div id="crew"></div></div></section>
+<style>
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:18px 0 14px}h1{font-size:clamp(32px,5vw,44px)}
+.btns{display:flex;gap:8px}
 #teams{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .team{background:var(--card);border:4px solid transparent;border-radius:20px;padding:10px;display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:10px;align-items:center;opacity:.85}
 .team.on{border-color:var(--ink);opacity:1}.team.on svg{animation:hop .7s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-6px)}}
 .team svg{width:74px;height:74px}.team input{width:100%;font:800 17px Nunito,sans-serif;color:inherit;background:none;border:0;border-bottom:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);padding:6px 0}
 .pts{display:flex;align-items:center;justify-content:space-between;gap:4px}.pts .big{font-size:36px}.pts button{min-width:44px;min-height:44px;padding:0;border:0;font-size:24px}
 #turn{text-align:center;font-size:clamp(22px,3vw,28px);padding:14px 0 12px}
-@media(max-width:760px){#teams{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:44px minmax(0,1fr);padding:8px}.team svg{width:44px;height:44px}.pts .big{font-size:30px}.team>div{display:contents}.pts{grid-column:1/-1}.team input{font-size:16px}}
+#teams.many .team{padding:4px 10px;grid-template-columns:52px minmax(0,1fr)}#teams.many .team svg{width:52px;height:52px}#teams.many input{padding:2px 0}#teams.many .big{font-size:28px}
+@media(max-width:760px){#teams.many .team{grid-template-columns:44px minmax(0,1fr)}#teams{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:44px minmax(0,1fr);padding:8px}.team svg{width:44px;height:44px}.pts .big{font-size:30px}.team>div{display:contents}.pts{grid-column:1/-1}.team input{font-size:16px}}
 </style>
-<header><h1>Know-It-All Teams</h1><button id="new">New game</button></header>
+<header><div><h1>Know-It-All Teams</h1><p id="gr"></p></div><div class="btns"><button id="home">Cover</button><button id="new">New game</button></div></header>
 <main><section id="teams" aria-label="Team scores"></section><h2 id="turn" role="status"></h2>
 <style>
 #board{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
@@ -38,6 +59,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 #board button:hover:not(:disabled){background:var(--t);transform:translateY(-4px) rotate(-2deg)}
 #board button:disabled{background:none;box-shadow:none;border:3px dashed color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink);font-size:24px}#board svg{height:80%;max-width:90%}
 .how{padding:26px 0 34px;max-width:70ch}
+#board.lots button{height:clamp(52px,8.8vh,96px);font-size:clamp(24px,4vw,40px)}
 @media(max-width:600px){#board{--c:4!important}}
 </style>
 <section id="board" aria-label="Game board"></section>
@@ -52,8 +74,19 @@ dialog{width:min(780px,100% - 24px);max-height:94vh;border:4px solid var(--ink);
 .cards{display:flex;flex-wrap:wrap;gap:10px;min-height:54px}.cards button{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#ffd53d;color:#0f2f37;border-color:#0f2f37}.cards [aria-pressed=true]{outline:4px solid var(--red)}.cards .drag{position:relative;z-index:4;pointer-events:none}
 .bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bin{border:3px dashed var(--ink);border-radius:16px;min-height:130px;padding:6px;text-align:center;cursor:pointer}.bin.over{background:var(--soft)}.bin button{border:0;background:none;width:100%;padding:4px}.bin span{display:block;background:var(--soft);border-radius:8px;padding:6px;font-size:16px}
 .hero{display:grid;justify-items:center;text-align:center;gap:12px}.hero svg{width:150px;height:150px}.hero .big{font-size:56px;color:var(--red)}
-.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.names label{display:flex;align-items:center;gap:8px}.names svg{width:44px;height:44px;flex:none}.names input{flex:1;width:100%;min-height:48px;font:800 17px Nunito,sans-serif;color:inherit;background:var(--soft);border:2px solid var(--ink);border-radius:12px;padding:6px 12px}.tp h3{font-size:16px;margin:14px 0 6px}.tp .row{gap:8px}.tp button{font-size:16px;padding:8px 13px;min-height:44px}button:disabled{opacity:.6}.ans button:disabled{opacity:1}fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:800}.row [aria-pressed=true],.row [aria-pressed=true]:hover{background:var(--ink);color:var(--card)}
-@media(max-width:480px){.slots span,.tiles button{width:40px;height:46px;font-size:22px}.bin button{font-size:15px}}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.names label{display:flex;align-items:center;gap:8px}.names svg{width:44px;height:44px;flex:none}.names input{flex:1;width:100%;min-height:48px;font:800 17px Nunito,sans-serif;color:inherit;background:var(--soft);border:2px solid var(--ink);border-radius:12px;padding:6px 12px}.tp h3{font-size:16px;margin:14px 0 6px}.tp .row{gap:8px}.tp button{font-size:16px;padding:8px 13px;min-height:44px}button:disabled{opacity:.6}.ans button:disabled{opacity:1}fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:800}.grades{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.grades button{padding:4px}@media(max-width:640px){.grades{grid-template-columns:repeat(6,minmax(0,1fr))}}dialog [data-k][aria-pressed=true],dialog [data-tp][aria-pressed=true],dialog [data-k][aria-pressed=true]:hover,dialog [data-tp][aria-pressed=true]:hover{background:var(--ink);color:var(--card)}
+dialog.win{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:#35c4bd;color:#0f2f37;padding:0 16px 24px;overflow:hidden auto}
+.win #box{min-height:100%;align-content:center;justify-items:center;text-align:center;gap:20px}
+.bunting{display:flex;justify-content:center;position:absolute;top:0;left:0;right:0;height:52px;overflow:hidden;border-top:5px solid #0f2f37}.bunting i{flex:none;width:44px;height:46px;clip-path:polygon(4% 0,96% 0,50% 100%)}
+.banner{position:relative;margin:64px 0 6px;padding:16px clamp(24px,6vw,70px) 20px;background:#d93a1e;color:#fff;border:5px solid #0f2f37;border-radius:10px;max-width:min(900px,86vw);animation:pop .6s cubic-bezier(.3,1.7,.5,1)}
+.banner::before,.banner::after{content:'';position:absolute;z-index:-1;top:24px;width:70px;height:78%;background:#9c2410;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}.banner::before{left:-46px}.banner::after{right:-46px;transform:scaleX(-1)}
+@keyframes pop{from{transform:scale(.3) rotate(-6deg)}}.banner h2{font-size:clamp(32px,6.4vw,68px)!important;overflow-wrap:anywhere}.banner p{font-size:22px;font-weight:800}
+.podium{display:flex;align-items:end;justify-content:center;gap:8px;width:min(680px,100%)}.podium>div{flex:1;display:grid;justify-items:center}.podium svg{width:min(130px,100%);height:auto;animation:hop .6s infinite alternate ease-in-out}.podium div div{width:100%;background:#fff;border:4px solid #0f2f37;border-radius:12px 12px 0 0;padding:8px 4px;overflow-wrap:anywhere;line-height:1.2}.podium .big{display:block;font-size:34px}
+.p1 div{min-height:170px;background:#ffd53d!important}.p2 div{min-height:130px}.p3 div{min-height:105px}
+.rest{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rest li{background:#fff;border-radius:10px;padding:6px 14px}
+.win .row{justify-content:center}.win button{background:#fff;color:#0f2f37;border-color:#0f2f37}.win button.go,.win button.go:hover{background:#d93a1e;color:#fff}
+.conf{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-24px;width:12px;height:18px;animation:fall 5s linear infinite}@keyframes fall{to{transform:translate(40px,110vh) rotate(900deg)}}@media(prefers-reduced-motion:reduce){.conf{display:none}}
+@media(max-width:480px){.banner::before,.banner::after{display:none}.slots span,.tiles button{width:40px;height:46px;font-size:22px}.bin button{font-size:15px}}
 </style>
 <dialog id="dlg"><div id="box" tabindex="-1"></div></dialog>
 <script>
@@ -293,35 +326,424 @@ sport:{n:'Sport',g:'Language, arts and sport',q:[
 ['How many players are in a rugby union team on the pitch?','15','11','13','7','Rugby league teams have 13.']],
 w:[['MARATHON','A very long running race'],['FOOTBALL','You score goals by kicking this into a net'],['SWIMMING','A sport with front crawl and backstroke'],['ATHLETE','A person who competes in sport']],
 s:['Which type of sport is each one?',{'Racket sport':['Tennis','Badminton','Squash'],'Water sport':['Swimming','Diving','Water polo'],'Winter sport':['Skiing','Snowboarding','Ice hockey']}]}};
+// GRADES. Each topic above is Grades 4 to 9. EXTRA adds the easier and harder levels.
+// TAG: the grade of each of the eight questions above, in order.
+const TAG={maths:[6,6,5,5,4,8,6,7],phys:[7,6,5,8,7,9,4,6],chem:[7,8,4,8,6,7,9,5],bio:[8,6,9,7,7,5,9,4],space:[6,5,4,5,4,7,8,9],body:[7,6,4,5,8,9,5,6],animals:[5,6,4,4,5,7,4,8],earth:[5,7,8,5,6,6,9,4],comp:[8,6,7,4,5,9,8,7],inv:[7,5,6,8,4,6,9,8],geo:[4,5,6,7,4,6,5,8],cap:[8,5,9,7,5,4,4,6],flags:[4,7,5,6,4,5,8,9],anc:[8,5,9,4,4,6,5,7],his:[6,8,7,9,5,8,7,4],fam:[7,6,4,9,8,7,8,5],eng:[5,6,7,8,4,7,4,9],books:[4,7,4,5,5,8,9,6],art:[5,4,4,6,7,6,8,9],sport:[4,5,6,4,5,7,8,9]};
+const bands=(...c)=>c.map((x,i)=>`<path fill="${x}" d="M0 ${i*100/c.length}h150v${100/c.length+.5}H0z"/>`).join('');
+Object.assign(FLAGS,{Estonia:bands('#0072ce','#000','#fff'),Bulgaria:bands('#fff','#00966e','#d62612'),Lithuania:bands('#fdb913','#006a44','#c1272d'),Gabon:bands('#009e60','#fcd116','#3a75c4'),Armenia:bands('#d90012','#0033a0','#f2a800'),Mauritius:bands('#ea2839','#1a206d','#ffd500','#00a551')});
+// low / high: six questions, two each for Grades 1, 2, 3 / 10, 11, 12.
+// lw / hw: three words, one for each of those grades. ls / hs: one sorting set.
+const EXTRA={
+maths:{low:[],high:[],
+lw:[['NUMBER','You use one to count things'],['SQUARE','A shape with four equal sides'],['DOUBLE','Two times as many']],
+hw:[['QUADRATIC','An equation where the highest power of x is 2'],['LOGARITHM','The inverse of an exponential'],['CALCULUS','The maths of differentiation and integration']],
+ls:['How big is each number?',{'Less than 10':['3','7','9'],'10 to 50':['12','25','48'],'More than 50':['60','75','99']}],
+hs:['What type of graph does each one make?',{'Straight line':['y = 2x + 1','y = 5 − x'],'Quadratic curve':['y = x² − 4','y = 3x²'],'Exponential curve':['y = 2ˣ','y = eˣ']}]},
+phys:{low:[
+['How do you open a drawer?','Pull it','Push it','Twist it','Drop it','Pushes and pulls are both forces.'],
+['Which of these makes a sound when you hit it?','Drum','Pillow','Feather','Cloud','The drum skin shakes very fast to make the sound.'],
+['Which of these gives out its own light?','Torch','Mirror','Window','Book','Mirrors only bounce light back.'],
+['Which of these needs electricity to work?','Television','Bicycle','Scissors','Ball','Always be careful around plugs and sockets.'],
+['What do you make when you block the light?','A shadow','A rainbow','A sound','A magnet','Shadows are longest early and late in the day.'],
+['Which of these will a magnet pick up?','Iron nail','Wooden spoon','Plastic cup','Rubber','Magnets attract iron and steel.']],
+high:[
+['Which equation gives force?','mass × acceleration','mass ÷ volume','distance ÷ time','energy ÷ time','This is Newton’s second law, F = ma.'],
+['About how fast does light travel in a vacuum?','3 × 10⁸ m/s','3 × 10⁵ m/s','340 m/s','3 × 10¹⁰ m/s','Nothing with mass can travel this fast.'],
+['A current of 2 A flows through a 5 Ω resistor. What is the voltage?','10 V','2.5 V','7 V','0.4 V','Use V = I × R.'],
+['80 g of a radioactive isotope decays. How much is left after two half-lives?','20 g','40 g','10 g','0 g','It halves to 40 g, then halves again to 20 g.'],
+['Which effect shows that light can behave as particles?','Photoelectric effect','Doppler effect','Diffraction','Refraction','Einstein won his Nobel Prize for explaining it.'],
+['What is the SI unit of capacitance?','Farad','Tesla','Henry','Weber','One farad is one coulomb per volt.']],
+lw:[['PUSH','You do this to move something away from you'],['LIGHT','It comes from the Sun and from lamps'],['SHADOW','A dark shape made when something blocks light']],
+hw:[['VELOCITY','Speed in a given direction'],['MOMENTUM','Mass multiplied by velocity'],['DIFFRACTION','The spreading of waves through a gap']],
+ls:['What does each one do?',{'Makes light':['Torch','Candle','Street lamp'],'Makes sound':['Drum','Bell','Whistle'],'Picks up iron':['Magnet']}],
+hs:['What is each one?',{'Vector':['Velocity','Acceleration','Momentum'],'Scalar':['Speed','Mass','Energy'],'Unit':['Newton','Joule','Pascal']}]},
+chem:{low:[
+['What are windows usually made of?','Glass','Wood','Wool','Paper','Glass is see-through, so it lets in light.'],
+['What is a warm jumper often made of?','Wool','Glass','Metal','Stone','Most wool comes from sheep.'],
+['What happens to ice when it gets warm?','It melts','It grows','It burns','It gets harder','Melted ice is just water.'],
+['Which of these is easy to stretch?','Rubber band','Brick','Coin','Glass jar','Stretchy materials spring back into shape.'],
+['Which of these is a liquid?','Milk','Rock','Wood','Butter from the fridge','Liquids flow and can be poured.'],
+['What does boiling water turn into?','Steam','Ice','Sand','Snow','Steam is water as a gas.']],
+high:[
+['What charge does an electron have?','Negative','Positive','Neutral','It changes','Protons are positive and neutrons are neutral.'],
+['Which type of bond forms when atoms share electrons?','Covalent','Ionic','Metallic','Hydrogen','Water molecules are held together by covalent bonds.'],
+['What do we call splitting a compound using electricity?','Electrolysis','Distillation','Filtration','Combustion','It is used to extract aluminium.'],
+['Which gas forms when an acid reacts with a carbonate?','Carbon dioxide','Hydrogen','Oxygen','Chlorine','It turns limewater cloudy.'],
+['About how many particles are in one mole?','6.02 × 10²³','3.00 × 10⁸','1.60 × 10⁻¹⁹','9.81 × 10¹⁰','This is known as the Avogadro constant.'],
+['Which functional group do alcohols contain?','Hydroxyl, –OH','Carboxyl, –COOH','Amine, –NH₂','Aldehyde, –CHO','Ethanol is C₂H₅OH.']],
+lw:[['WOOD','This material comes from trees'],['GLASS','Windows are made of this'],['METAL','Coins and keys are made of this']],
+hw:[['ISOTOPE','An atom of an element with a different number of neutrons'],['CATALYST','It speeds up a reaction without being used up'],['TITRATION','A method for finding the concentration of an acid or alkali']],
+ls:['What is each one usually made of?',{'Glass':['Window','Jam jar'],'Wood':['Log','Cricket bat'],'Metal':['Coin','Nail']}],
+hs:['Which group of the periodic table is each in?',{'Alkali metals':['Lithium','Sodium','Potassium'],'Halogens':['Chlorine','Bromine','Iodine'],'Noble gases':['Neon','Argon','Krypton']}]},
+bio:{low:[
+['Which part of a plant grows under the ground?','Roots','Petals','Leaves','Fruit','Roots take in water from the soil.'],
+['What do plants need to grow?','Water','Milk','Toys','Shoes','They need light too.'],
+['What is a baby frog called?','Tadpole','Kitten','Chick','Cub','Tadpoles have tails and live in water.'],
+['Where do polar bears live?','The Arctic','The desert','The jungle','A farm','Thick fur and fat keep them warm.'],
+['Which part of a plant makes its food?','Leaves','Roots','Seeds','Petals','Leaves use sunlight to make food.'],
+['Which of these is a living thing?','Tree','Rock','Car','Cup','Living things grow, feed and make young.']],
+high:[
+['What type of molecule are most enzymes?','Protein','Fat','Sugar','Salt','They are damaged by too much heat.'],
+['Which blood vessels carry blood away from the heart?','Arteries','Veins','Capillaries','Valves','Arteries have thick, stretchy walls.'],
+['What do we call a genotype with two different alleles, such as Bb?','Heterozygous','Homozygous','Recessive','Dominant','BB and bb are both homozygous.'],
+['Which hormone lowers blood glucose?','Insulin','Glucagon','Adrenaline','Testosterone','It is made in the pancreas.'],
+['In which stage of mitosis do chromosomes line up at the middle of the cell?','Metaphase','Prophase','Anaphase','Telophase','They are pulled apart in the next stage, anaphase.'],
+['Which base pairs with adenine in DNA?','Thymine','Cytosine','Guanine','Uracil','In RNA, uracil takes the place of thymine.']],
+lw:[['SEED','Plant this to grow a new plant'],['LEAF','A flat green part of a plant'],['FLOWER','The colourful part of a plant']],
+hw:[['ENZYME','A biological catalyst'],['OSMOSIS','The movement of water across a partially permeable membrane'],['HOMEOSTASIS','Keeping conditions inside the body constant']],
+ls:['Where would you usually find each one?',{'In the sea':['Shark','Octopus'],'In the desert':['Camel','Cactus'],'On a farm':['Cow','Sheep','Hen']}],
+hs:['What is each one?',{'Part of a cell':['Ribosome','Mitochondrion','Chloroplast'],'Enzyme':['Amylase','Lipase','Protease'],'Hormone':['Insulin','Adrenaline','Oestrogen']}]},
+space:{low:[
+['What gives us light in the daytime?','The Sun','The Moon','A cloud','A rainbow','Never look straight at the Sun.'],
+['Which planet do we live on?','Earth','Mars','Saturn','Jupiter','It is the only planet we know has life.'],
+['What shape is Earth?','Like a ball','Like a box','Flat like a plate','Like a cone','A ball shape is called a sphere.'],
+['What goes around Earth?','The Moon','The Sun','Mars','The stars','It takes about a month to go round once.'],
+['Why do we have day and night?','Earth spins','The Sun turns off','Clouds cover the Sun','The Moon spins','Earth spins around once every 24 hours.'],
+['How many planets are in our solar system?','8','5','10','12','Pluto is now called a dwarf planet.']],
+high:[
+['What does the redshift of distant galaxies show?','The universe is expanding','The universe is shrinking','Stars are cooling','Galaxies are standing still','More distant galaxies have a greater redshift.'],
+['Which process powers the Sun?','Nuclear fusion','Nuclear fission','Burning','Friction','Hydrogen nuclei join to make helium.'],
+['What does a light-year measure?','Distance','Time','Speed','Brightness','It is about 9.5 trillion kilometres.'],
+['About how old is the universe?','13.8 billion years','4.5 billion years','65 million years','100 billion years','Earth is about 4.5 billion years old.'],
+['What is the boundary around a black hole called?','Event horizon','Corona','Photosphere','Kuiper belt','Not even light can escape from inside it.'],
+['Hubble’s law links a galaxy’s distance to what?','Its speed away from us','Its colour','Its age','Its mass','The further away it is, the faster it is moving.']],
+lw:[['STAR','It twinkles in the night sky'],['MOON','It shines in the sky at night'],['PLANET','Earth is one of these']],
+hw:[['NEBULA','A cloud of gas and dust in space'],['SUPERNOVA','The explosion of a massive star'],['REDSHIFT','The stretching of light from galaxies moving away']],
+ls:['What is each one?',{'Star':['The Sun','North Star'],'Planet':['Earth','Mars','Jupiter'],'Space machine':['Rocket','Space station']}],
+hs:['What kind of space mission was each one?',{'Space telescope':['Hubble','James Webb'],'Moon mission':['Apollo 11','Artemis I'],'Mars rover':['Curiosity','Perseverance','Opportunity']}]},
+body:{low:[
+['Which part of your body do you see with?','Eyes','Ears','Nose','Knees','Blinking keeps your eyes clean and wet.'],
+['How many fingers and thumbs are on one hand?','5','4','6','10','That makes ten on two hands.'],
+['Which part of your body do you smell with?','Nose','Mouth','Ears','Hands','Smell also helps you taste your food.'],
+['How should you look after your teeth?','Brush them','Paint them','Hide them','Wiggle them','Brush twice a day.'],
+['Which bones protect your brain?','Skull','Ribs','Spine','Toes','Your ribs protect your heart and lungs.'],
+['Which part of your body do you breathe with?','Lungs','Stomach','Bones','Brain','You have two of them.']],
+high:[
+['Where is most digested food absorbed?','Small intestine','Stomach','Large intestine','Liver','Tiny villi give it a very large surface area.'],
+['Which substance carries oxygen in red blood cells?','Haemoglobin','Insulin','Plasma','Keratin','It contains iron.'],
+['What is the filtering unit of the kidney called?','Nephron','Neurone','Alveolus','Villus','Each kidney has about a million.'],
+['What is the gap between two neurones called?','Synapse','Axon','Dendrite','Myelin','Chemicals carry the signal across.'],
+['Which part of the heart sets its rhythm?','Sinoatrial node','Bicuspid valve','Aorta','Septum','It is known as the heart’s natural pacemaker.'],
+['Which cells release antibodies?','Plasma cells','Red blood cells','Platelets','Goblet cells','They develop from B-lymphocytes.']],
+lw:[['HAND','It has four fingers and a thumb'],['NOSE','You smell with this'],['HEART','It beats inside your chest']],
+hw:[['ALVEOLI','Tiny air sacs in the lungs'],['NEURONE','A cell that carries electrical signals'],['LYMPHOCYTE','A white blood cell important in immunity']],
+ls:['Where is each part of your body?',{'On your head':['Nose','Chin'],'On your arm':['Elbow','Wrist'],'On your leg':['Knee','Ankle']}],
+hs:['Which type of joint is each one?',{'Ball and socket':['Hip','Shoulder'],'Hinge':['Elbow','Knee'],'Pivot':['Top of the neck']}]},
+animals:{low:[
+['Which animal says moo?','Cow','Duck','Cat','Sheep','Cows give us milk.'],
+['What is a baby dog called?','Puppy','Kitten','Lamb','Calf','A baby cat is a kitten.'],
+['Which animal has a long trunk?','Elephant','Lion','Horse','Monkey','It uses its trunk to drink and pick things up.'],
+['Which of these animals lays eggs?','Hen','Cow','Dog','Horse','All birds lay eggs.'],
+['What do giant pandas mostly eat?','Bamboo','Fish','Honey','Grass','They can spend 12 hours a day eating.'],
+['What covers the body of most fish?','Scales','Fur','Feathers','Wool','Feathers cover birds and fur covers mammals.']],
+high:[
+['What do we call animals without a backbone?','Invertebrates','Vertebrates','Mammals','Amphibians','They make up more than 90% of animal species.'],
+['In the name Panthera leo, what is Panthera?','Genus','Species','Kingdom','Class','The second word is the species.'],
+['Which phylum do insects belong to?','Arthropods','Molluscs','Chordates','Annelids','Arthropods have jointed legs and an exoskeleton.'],
+['Which group do spiders belong to?','Arachnids','Insects','Crustaceans','Myriapods','Scorpions, ticks and mites are arachnids too.'],
+['What do we call an animal that makes its own body heat?','Endotherm','Ectotherm','Autotroph','Decomposer','Birds and mammals are endotherms.'],
+['Which phylum do vertebrates belong to?','Chordata','Arthropoda','Mollusca','Cnidaria','All have a notochord at some stage of life.']],
+lw:[['DUCK','A bird that says quack'],['TIGER','A big orange cat with stripes'],['RABBIT','It has long ears and hops']],
+hw:[['VERTEBRATE','An animal with a backbone'],['ARTHROPOD','An animal with jointed legs and an exoskeleton'],['CRUSTACEAN','Crabs and lobsters belong to this group']],
+ls:['Which group does each animal fit?',{'It can fly':['Eagle','Bee','Butterfly'],'It lives in the sea':['Shark','Octopus','Whale'],'It lives on a farm':['Cow','Sheep','Pig']}],
+hs:['Which group does each animal belong to?',{'Arachnid':['Spider','Scorpion','Tick'],'Crustacean':['Crab','Lobster','Shrimp'],'Mollusc':['Snail','Squid','Oyster']}]},
+earth:{low:[
+['What falls from clouds on a wet day?','Rain','Sand','Leaves','Stars','Plants need rain to grow.'],
+['Which season is the coldest?','Winter','Summer','Spring','Autumn','In some places it snows.'],
+['What does a thermometer measure?','Temperature','Rain','Wind','Time','It tells us how hot or cold it is.'],
+['What covers most of Earth?','Water','Grass','Sand','Trees','Most of it is salty sea.'],
+['What do we call moving air?','Wind','Rain','Fog','Snow','Wind can turn turbines to make electricity.'],
+['What is the best thing to do with an empty glass jar?','Recycle it','Bury it','Throw it in a river','Burn it','Glass can be recycled again and again.']],
+high:[
+['What is a boundary where tectonic plates move apart called?','Divergent','Convergent','Transform','Collision','New crust forms there. It is also called constructive.'],
+['Which greenhouse gas is released most by burning fossil fuels?','Carbon dioxide','Methane','Ozone','Oxygen','It is the biggest cause of recent global warming.'],
+['Which earthquake waves arrive first?','P-waves','S-waves','Love waves','Rayleigh waves','They can travel through both solids and liquids.'],
+['What is it called when a river drops the material it carries?','Deposition','Erosion','Weathering','Transportation','It happens when the water slows down.'],
+['What is the boundary between the crust and mantle called?','Moho','Lithosphere','Outer core','Asthenosphere','It is short for the Mohorovičić discontinuity.'],
+['What is it called when one plate sinks beneath another?','Subduction','Sublimation','Rifting','Deposition','Deep ocean trenches form where this happens.']],
+lw:[['RAIN','Water that falls from clouds'],['CLOUD','It is white or grey and floats in the sky'],['RIVER','Water that flows to the sea']],
+hw:[['EROSION','The wearing away of land by water, wind or ice'],['TECTONIC','The type of plates that make up Earth’s surface'],['METAMORPHIC','Rock changed by heat and pressure']],
+ls:['What is each one?',{'Weather':['Rain','Snow','Fog'],'Season':['Summer','Winter','Autumn'],'Shape of the land':['Mountain','Hill','Valley']}],
+hs:['What shaped each landform?',{'Rivers':['Meander','Oxbow lake','V-shaped valley'],'The sea':['Stack','Sea arch','Spit'],'Glaciers':['Corrie','Drumlin','U-shaped valley']}]},
+comp:{low:[
+['What do you use to move the pointer on a computer?','Mouse','Printer','Speaker','Paper','Some laptops have a touchpad instead.'],
+['Which part of a computer shows the pictures?','Screen','Mouse','Keyboard','Plug','It is also called a monitor.'],
+['Which machine puts your work on paper?','Printer','Camera','Speaker','Keyboard','Think before you print, to save paper.'],
+['Who can you share your password with?','A trusted adult','Everyone','A stranger online','All your friends','Passwords keep your things safe.'],
+['What do we call the instructions that tell a computer what to do?','Program','Picture','Battery','Folder','People who write them are programmers.'],
+['In coding, what repeats the same steps?','Loop','Bug','Button','Screen','Loops save you from writing the same thing twice.']],
+high:[
+['What is the hexadecimal digit A in denary?','10','1','15','16','The digits A to F stand for 10 to 15.'],
+['Which logic gate gives 1 only when both inputs are 1?','AND','OR','NOT','XOR','OR gives 1 if at least one input is 1.'],
+['What must be true of a list before a binary search?','It is sorted','It is short','It has only numbers','It has no gaps','Each step then rules out half of the list.'],
+['What is the largest number 8 bits can store, starting from 0?','255','256','128','8','There are 256 values, from 0 to 255.'],
+['Which data structure is last in, first out?','Stack','Queue','Array','Tree','A queue is first in, first out.'],
+['What is the time complexity of a binary search?','O(log n)','O(n)','O(n²)','O(1)','A linear search is O(n).']],
+lw:[['MOUSE','You click with it'],['SCREEN','The part of a computer you look at'],['ROBOT','A machine that follows instructions']],
+hw:[['VARIABLE','A named store for a value in a program'],['COMPILER','It translates a whole program into machine code'],['RECURSION','When a function calls itself']],
+ls:['How do you use each one?',{'Look at it':['Monitor','Photo on a tablet'],'Listen to it':['Speaker','Headphones'],'Type on it':['Keyboard']}],
+hs:['What is each one?',{'Logic gate':['AND','NAND','XOR'],'Data type':['Integer','Boolean','String'],'Programming language':['Python','Java','C++']}]},
+inv:{low:[
+['Which of these tells you the time?','Clock','Chair','Spoon','Kite','The first clocks used shadows from the Sun.'],
+['Which of these has two wheels and pedals?','Bicycle','Bus','Boat','Train','A tricycle has three wheels.'],
+['What did people use for light before light bulbs?','Candles','Torches with batteries','Televisions','Phones','They used oil lamps too.'],
+['Which machine takes photos?','Camera','Fridge','Fan','Radio','Most phones now have one inside.'],
+['What did people often write with before modern pens?','A feather quill','A keyboard','A crayon','A paintbrush','They dipped the tip in ink.'],
+['What helps you see things far away?','Telescope','Magnet','Compass','Ruler','Galileo used one to look at Jupiter’s moons.']],
+high:[
+['Who discovered electromagnetic induction in 1831?','Michael Faraday','Isaac Newton','Thomas Edison','James Watt','It is how generators make electricity.'],
+['Who published the first widely accepted periodic table in 1869?','Dmitri Mendeleev','Marie Curie','John Dalton','Antoine Lavoisier','He left gaps for elements not yet discovered.'],
+['Which invention from 1947 made small modern electronics possible?','Transistor','Vacuum tube','Light bulb','Battery','A modern chip can hold billions of them.'],
+['Who discovered X-rays in 1895?','Wilhelm Röntgen','Ernest Rutherford','Max Planck','Heinrich Hertz','He won the first Nobel Prize in Physics.'],
+['What is CRISPR used for?','Editing genes','Taking X-rays','Storing energy','Measuring earthquakes','Its developers won the 2020 Nobel Prize in Chemistry.'],
+['Who described a universal computing machine in 1936?','Alan Turing','Charles Babbage','John von Neumann','Claude Shannon','The idea is still central to computer science.']],
+lw:[['WHEEL','A round thing that helps a car move'],['CLOCK','It says tick tock'],['CAMERA','You take photos with it']],
+hw:[['TURBINE','It spins to drive a generator'],['GENERATOR','It turns movement into electricity'],['TRANSISTOR','A tiny electronic switch in computer chips']],
+ls:['What is each one for?',{'Cooking or storing food':['Fridge','Toaster','Oven'],'Going places':['Car','Bus','Train'],'Telling the time':['Clock','Watch']}],
+hs:['When was each one invented?',{'Before 1800':['Printing press','Telescope'],'1800s':['Telephone','Dynamite','Telegraph'],'1900s':['Television','World Wide Web','Transistor']}]},
+geo:{low:[
+['What do we call a drawing of a place seen from above?','Map','Story','Photo album','Poster','Maps help us find our way.'],
+['Where would you find sand and sea?','Beach','Forest','Mountain','City','Waves slowly wear shells and rock into sand.'],
+['What do we call very high land?','Mountain','Lake','Valley','River','Many have snow at the top.'],
+['What colour is the sea on most maps?','Blue','Red','Green','Black','Green often shows low land or forest.'],
+['Which direction is opposite north?','South','East','West','Up','A compass needle points north.'],
+['How many continents are there?','7','5','6','10','Some countries teach a different number, but seven is most common in English.']],
+high:[
+['What do we call people moving from one place to live in another?','Migration','Tourism','Erosion','Urban sprawl','It can be within a country or between countries.'],
+['What do we call the growing share of people living in cities?','Urbanisation','Globalisation','Deforestation','Migration','More than half of the world’s people now live in urban areas.'],
+['What does birth rate usually measure?','Births per 1,000 people a year','Births per family','Children per school','Births per day','It is compared with the death rate to find natural increase.'],
+['Which model shows how birth and death rates change as a country develops?','Demographic transition','Burgess','Water cycle','Plate tectonics','Rates usually go from high to low.'],
+['Which effect makes winds curve because Earth rotates?','Coriolis effect','Greenhouse effect','Doppler effect','Albedo effect','Winds curve to the right in the northern hemisphere.'],
+['Which three things does the Human Development Index combine?','Health, education and income','Food, water and energy','Area, climate and population','Trade, tourism and tax','Scores run from 0 to 1.']],
+lw:[['BEACH','You can build sandcastles here'],['OCEAN','A very big area of salty water'],['DESERT','A very dry place']],
+hw:[['MIGRATION','People moving from one place to live in another'],['ECOSYSTEM','Living things and the environment they share'],['POPULATION','The number of people living in an area']],
+ls:['What is each place?',{'Water':['River','Lake','Ocean'],'Land':['Hill','Desert','Mountain'],'Building':['Shop','School','Library']}],
+hs:['Which type of industry is each job in?',{'Primary':['Farming','Fishing','Mining'],'Secondary':['Car making','Steel making'],'Tertiary':['Teaching','Banking','Nursing']}]},
+cap:{low:[
+['Which country is famous for pizza and pasta?','Italy','China','Egypt','Canada','Pizza as we know it began in Naples.'],
+['Where do wild kangaroos live?','Australia','England','India','Brazil','A baby kangaroo is called a joey.'],
+['In which country is the Eiffel Tower?','France','Spain','Japan','Mexico','It is in the city of Paris.'],
+['In which country do wild giant pandas live?','China','Kenya','France','Australia','They live in mountain forests.'],
+['What is the capital city of the United Kingdom?','London','Paris','Rome','Manchester','The River Thames flows through it.'],
+['What is the capital city of France?','Paris','London','Madrid','Berlin','The River Seine flows through it.']],
+high:[
+['What is the capital of Turkey?','Ankara','Istanbul','Izmir','Antalya','Istanbul is the largest city, but not the capital.'],
+['What is the capital of Brazil?','Brasília','Rio de Janeiro','São Paulo','Salvador','It was built as a new capital and opened in 1960.'],
+['What is the capital of New Zealand?','Wellington','Auckland','Christchurch','Dunedin','Auckland is the largest city.'],
+['What is the capital of Kazakhstan?','Astana','Almaty','Tashkent','Bishkek','It was called Nur-Sultan from 2019 to 2022.'],
+['What is the capital of Burkina Faso?','Ouagadougou','Bamako','Niamey','Lomé','The country was called Upper Volta until 1984.'],
+['What is the capital of Bhutan?','Thimphu','Kathmandu','Dhaka','Paro','It is one of the highest capitals in the world.']],
+lw:[['INDIA','The Taj Mahal is in this country'],['CHINA','The Great Wall is in this country'],['FRANCE','The Eiffel Tower is in this country']],
+hw:[['MONGOLIA','The country whose capital is Ulaanbaatar'],['MADAGASCAR','The island country whose capital is Antananarivo'],['KAZAKHSTAN','The largest landlocked country in the world']],
+ls:['Which country is each one in?',{'France':['Eiffel Tower'],'Egypt':['Pyramids of Giza'],'China':['Great Wall','Wild pandas']}],
+hs:['Which continent is each capital city in?',{'Africa':['Nairobi','Accra','Lusaka'],'Asia':['Tashkent','Ulaanbaatar','Kathmandu'],'South America':['Quito','Montevideo','Asunción']}]},
+flags:{low:[
+['What colour is the circle on this flag?','Red','Blue','Green','Yellow','This is the flag of Japan.','Japan'],
+['How many colours are on this flag?','2','1','3','4','This is the flag of Ukraine. It is blue and yellow.','Ukraine'],
+['What white shape is on this flag?','Cross','Star','Circle','Moon','This is the flag of Switzerland.','Switzerland'],
+['What colour is the cross on this flag?','Yellow','White','Red','Green','This is the flag of Sweden.','Sweden'],
+['How many stripes are on this flag?','3','2','4','5','This is the flag of Nigeria.','Nigeria'],
+['Paris is the capital of the country with this flag. Which country is it?','France','Spain','Italy','Germany','Its colours are blue, white and red.','France']],
+high:[
+[FQ,'Estonia','Latvia','Finland','Botswana','Blue often stands for the sky, black for the soil and white for hope.','Estonia'],
+[FQ,'Bulgaria','Hungary','Italy','Iran','Hungary uses the same colours, with red on top.','Bulgaria'],
+[FQ,'Lithuania','Ghana','Bolivia','Ethiopia','Latvia and Estonia are its Baltic neighbours.','Lithuania'],
+[FQ,'Gabon','Rwanda','Brazil','Tanzania','The yellow stripe stands for the equator, which crosses the country.','Gabon'],
+[FQ,'Armenia','Colombia','Romania','Venezuela','Its bottom stripe is often described as apricot.','Armenia'],
+[FQ,'Mauritius','Seychelles','Comoros','Madagascar','It is known as the Four Bands.','Mauritius']],
+lw:[['CROSS','The white shape on the Swiss flag'],['CIRCLE','The red shape on Japan’s flag'],['COLOUR','Red is one, and so is blue']],
+hw:[['TRICOLOUR','A flag with three bands of different colours'],['HERALDRY','The study of coats of arms'],['VEXILLOLOGY','The study of flags']],
+ls:['Which colours are on each flag?',{'Red and white':['Japan','Poland','Switzerland'],'Blue and yellow':['Ukraine','Sweden'],'Green and white':['Nigeria','Pakistan']}],
+hs:['What can you see on each country’s flag?',{'One or more stars':['China','Vietnam','Somalia'],'A sun':['Argentina','Uruguay','Namibia'],'A bird':['Albania','Egypt','Zambia']}]},
+anc:{low:[
+['Which big stone buildings did the ancient Egyptians make?','Pyramids','Castles','Skyscrapers','Igloos','They were tombs for kings and queens.'],
+['Which huge animals lived long before people?','Dinosaurs','Horses','Elephants','Cows','They died out about 66 million years ago.'],
+['Where did early people paint pictures?','On cave walls','On computers','On paper','On windows','They often painted the animals they hunted.'],
+['What were the first tools made from?','Stone','Plastic','Steel','Glass','That is why we call it the Stone Age.'],
+['What do we call a body wrapped in cloth by ancient Egyptians?','Mummy','Knight','Statue','Pharaoh','Even cats were made into mummies.'],
+['Which language did the ancient Romans speak?','Latin','English','Greek only','French','Many English words come from it.']],
+high:[
+['Mesopotamia lay between the Tigris and which other river?','Euphrates','Nile','Indus','Jordan','Its name means the land between rivers.'],
+['In which year was Julius Caesar assassinated?','44 BCE','753 BCE','27 BCE','79 CE','It happened on 15 March, the Ides of March.'],
+['Which people developed cuneiform writing?','Sumerians','Romans','Phoenicians','Persians','They pressed wedge shapes into wet clay.'],
+['Who did Rome fight in the Punic Wars?','Carthage','Sparta','Persia','Gaul','Hannibal crossed the Alps with elephants in the second war.'],
+['Who was the first Roman emperor?','Augustus','Julius Caesar','Nero','Constantine','He was first called Octavian.'],
+['Which Mauryan ruler had edicts carved on pillars across India?','Ashoka','Akbar','Chandragupta','Harsha','He promoted Buddhism after a bloody war in Kalinga.']],
+lw:[['CAVE','Early people sometimes sheltered in this'],['STONE','The first tools were made from this'],['TEMPLE','A building for worshipping gods']],
+hw:[['REPUBLIC','Rome was one of these before it had emperors'],['CUNEIFORM','Wedge-shaped writing on clay'],['MESOPOTAMIA','The land between the Tigris and Euphrates']],
+ls:['Where does each one belong?',{'Ancient Egypt':['Pyramid','Mummy'],'Time of the dinosaurs':['Triceratops','T. rex'],'Today':['Mobile phone','Car']}],
+hs:['Which river valley was each ancient city in?',{'Nile':['Memphis','Thebes'],'Tigris and Euphrates':['Babylon','Ur'],'Indus':['Mohenjo-daro','Harappa']}]},
+his:{low:[
+['Where did kings and knights live long ago?','Castle','Flat','Caravan','Igloo','Thick walls kept enemies out.'],
+['What did people ride before there were cars?','Horses','Buses','Trains only','Scooters','Horses pulled carts and carriages too.'],
+['Where can you go to see very old things?','Museum','Supermarket','Swimming pool','Garage','People who study the past are historians.'],
+['What did knights wear in battle?','Armour','Pyjamas','Swimsuits','Raincoats','A full suit could weigh over 20 kg.'],
+['Where did the Great Fire of London start in 1666?','A bakery','A school','A ship','A castle','It began in Pudding Lane.'],
+['What did the ship Titanic hit?','An iceberg','A whale','A bridge','A lighthouse','It sank in 1912 in the Atlantic Ocean.']],
+high:[
+['Which treaty officially ended war with Germany after the First World War?','Treaty of Versailles','Treaty of Rome','Treaty of Paris','Treaty of Utrecht','It was signed in June 1919.'],
+['Whose assassination in 1914 helped trigger the First World War?','Archduke Franz Ferdinand','Tsar Nicholas II','Kaiser Wilhelm II','Otto von Bismarck','He was shot in Sarajevo.'],
+['In which year was the Cuban Missile Crisis?','1962','1948','1956','1979','It lasted 13 days in October.'],
+['Which US president introduced the New Deal?','Franklin D. Roosevelt','Herbert Hoover','Woodrow Wilson','Harry Truman','It was a response to the Great Depression.'],
+['Which meeting redrew the map of Europe after Napoleon’s defeat?','Congress of Vienna','Congress of Berlin','Yalta Conference','Potsdam Conference','It took place in 1814 and 1815.'],
+['Which US programme helped rebuild western Europe after 1948?','Marshall Plan','Truman Doctrine','Dawes Plan','Schlieffen Plan','It was named after George Marshall.']],
+lw:[['CROWN','A king or queen wears this'],['QUEEN','A woman who rules a country'],['KNIGHT','A soldier in armour on a horse']],
+hw:[['ARMISTICE','An agreement to stop fighting'],['PROPAGANDA','Biased information used to influence people'],['COLONIALISM','When one country takes control of another']],
+ls:['Where would you find each one?',{'In a castle':['Knight','Drawbridge'],'On a pirate ship':['Sail','Anchor'],'On an old farm':['Plough','Scarecrow']}],
+hs:['Which conflict does each belong to?',{'First World War':['Battle of the Somme','Treaty of Versailles','Gallipoli'],'Second World War':['D-Day','Battle of Stalingrad','Pearl Harbor'],'Cold War':['Berlin Airlift','Cuban Missile Crisis','Building the Berlin Wall']}]},
+fam:{low:[
+['What do we call a person who travels into space?','Astronaut','Pirate','Farmer','Chef','They float inside their spacecraft.'],
+['Who helps you when you are ill?','Doctor','Pilot','Baker','Singer','Nurses help too.'],
+['What job did Florence Nightingale do?','Nurse','Pilot','Painter','Farmer','She was called the Lady with the Lamp.'],
+['What did Mozart write?','Music','Cookbooks','Maps','Comics','He started when he was about five.'],
+['Who wrote The Tale of Peter Rabbit?','Beatrix Potter','Roald Dahl','Julia Donaldson','A.A. Milne','She painted the pictures too.'],
+['Which mountain did Edmund Hillary and Tenzing Norgay climb first?','Mount Everest','Mount Fuji','Ben Nevis','Kilimanjaro','They reached the top in 1953.']],
+high:[
+['Who led the Salt March in India in 1930?','Mahatma Gandhi','Jawaharlal Nehru','Subhas Chandra Bose','B.R. Ambedkar','It protested against a British tax on salt.'],
+['Who was the first woman to be UK prime minister?','Margaret Thatcher','Theresa May','Elizabeth I','Emmeline Pankhurst','She took office in 1979.'],
+['Who is the youngest person to win a Nobel Prize?','Malala Yousafzai','Marie Curie','Martin Luther King Jr','Greta Thunberg','She was 17 when she won the Peace Prize.'],
+['Who wrote The Wealth of Nations?','Adam Smith','Karl Marx','John Maynard Keynes','David Ricardo','It was published in 1776.'],
+['Which philosopher wrote “I think, therefore I am”?','René Descartes','Plato','John Locke','David Hume','He also gave us x and y coordinates.'],
+['Which philosopher is known for the categorical imperative?','Immanuel Kant','Aristotle','Jeremy Bentham','Friedrich Nietzsche','It is a test for whether an action is moral.']],
+lw:[['NURSE','A person who cares for you in hospital'],['PILOT','A person who flies a plane'],['ARTIST','A person who draws or paints']],
+hw:[['LOVELACE','Ada, a pioneer of computing'],['ARISTOTLE','He was taught by Plato and tutored Alexander the Great'],['DESCARTES','The French philosopher behind x and y coordinates']],
+ls:['Where does each person work?',{'Hospital':['Doctor','Nurse'],'Kitchen':['Chef','Baker'],'School':['Teacher','Head teacher']}],
+hs:['What is each person best known as?',{'Philosopher':['Plato','Confucius','Immanuel Kant'],'Mathematician':['Euclid','Carl Gauss','Emmy Noether'],'Novelist':['Jane Austen','Leo Tolstoy','Chinua Achebe']}]},
+eng:{low:[
+['Which word rhymes with cat?','Hat','Dog','Cup','Sun','Rhyming words sound the same at the end.'],
+['What is the first letter of the alphabet?','A','B','Z','M','There are 26 letters in total.'],
+['What is the opposite of hot?','Cold','Warm','Big','Wet','Opposites are as different as can be.'],
+['Which word means more than one box?','Boxes','Boxs','Boxies','Box','Words ending in x usually add es.'],
+['What is the past tense of go?','Went','Goed','Going','Gone to','Today I go. Yesterday I went.'],
+['Which of these is a doing word?','Jump','Table','Blue','Happy','Doing words are called verbs.']],
+high:[
+['What do we call deliberate exaggeration for effect?','Hyperbole','Irony','Litotes','Euphemism','“I’ve told you a million times” is an example.'],
+['“The wind whispered” is an example of what?','Personification','Simile','Onomatopoeia','Alliteration','A human action is given to something that is not human.'],
+['How many lines does a sonnet have?','14','8','10','20','Shakespeare’s usually end with a rhyming couplet.'],
+['What is it called when the audience knows more than a character?','Dramatic irony','Foreshadowing','Verbal irony','Pathos','We know Juliet is alive, but Romeo does not.'],
+['What is the study of meaning in language called?','Semantics','Syntax','Phonology','Morphology','Syntax is about sentence structure.'],
+['What is the smallest unit of sound that can change a word’s meaning?','Phoneme','Morpheme','Syllable','Grapheme','Bat and pat differ by one phoneme.']],
+lw:[['BOOK','You read this'],['WORD','It is made of letters'],['STORY','It has a beginning, a middle and an end']],
+hw:[['METAPHOR','Saying one thing is another, to compare them'],['RHETORIC','The art of persuasive speaking or writing'],['SYNTAX','The rules for arranging words in sentences']],
+ls:['What does each word rhyme with?',{'Cat':['Hat','Bat','Mat'],'Dog':['Log','Frog','Fog'],'Sun':['Run','Bun','Fun']}],
+hs:['What type of word is each one?',{'Conjunction':['Because','Although','And'],'Preposition':['Under','Between','Into'],'Pronoun':['She','They','Himself']}]},
+books:{low:[
+['How many bears does Goldilocks meet?','3','1','5','7','There is a big one, a middle one and a baby one.'],
+['Who blew down the little pig’s straw house?','The wolf','The fox','The giant','The bear','He could not blow down the brick house.'],
+['What did Cinderella lose at the ball?','A slipper','A hat','A ring','A coat','The prince used it to find her.'],
+['What did Jack climb to reach the giant?','A beanstalk','A ladder','A mountain','A tower','It grew from magic beans.'],
+['Which boy never grows up?','Peter Pan','Pinocchio','Oliver Twist','Aladdin','He lives in Neverland.'],
+['Whose nose grows when he tells a lie?','Pinocchio','Peter Pan','Humpty Dumpty','Rumpelstiltskin','He is a puppet made of wood.']],
+high:[
+['Who wrote Nineteen Eighty-Four?','George Orwell','Aldous Huxley','Ray Bradbury','H.G. Wells','The phrase “Big Brother” comes from this book.'],
+['Who wrote To Kill a Mockingbird?','Harper Lee','John Steinbeck','Mark Twain','Toni Morrison','It won the Pulitzer Prize in 1961.'],
+['Who narrates The Great Gatsby?','Nick Carraway','Jay Gatsby','Tom Buchanan','Daisy Buchanan','He lives next door to Gatsby.'],
+['Who wrote Things Fall Apart?','Chinua Achebe','Wole Soyinka','Ngũgĩ wa Thiong’o','Ben Okri','It is set in Nigeria as colonial rule arrives.'],
+['Who wrote Mrs Dalloway?','Virginia Woolf','Jane Austen','George Eliot','Sylvia Plath','The story takes place on a single day in London.'],
+['In Greek tragedy, what is the hero’s fatal error or flaw called?','Hamartia','Catharsis','Hubris','Anagnorisis','Aristotle used the term in his Poetics.']],
+lw:[['FAIRY','A tiny magic person with wings'],['WITCH','She flies on a broomstick'],['DRAGON','A monster that breathes fire']],
+hw:[['TRAGEDY','A play that ends in disaster for the hero'],['PROTAGONIST','The main character in a story'],['ALLEGORY','A story with a hidden meaning, such as Animal Farm']],
+ls:['Which story is each one from?',{'Cinderella':['Glass slipper','Pumpkin coach'],'Jack and the Beanstalk':['Magic beans','Giant’s castle'],'The Three Little Pigs':['Straw house','Brick house']}],
+hs:['Who wrote each one?',{'Jane Austen':['Emma','Persuasion','Pride and Prejudice'],'George Orwell':['Animal Farm','Nineteen Eighty-Four'],'A Brontë sister':['Jane Eyre','Wuthering Heights']}]},
+art:{low:[
+['What do you use to put paint on paper?','Brush','Spoon','Fork','Ruler','You can use your fingers too!'],
+['Which instrument do you hit with sticks?','Drum','Flute','Violin','Trumpet','You can hit it gently or hard.'],
+['Which colour do red and yellow make?','Orange','Green','Purple','Black','Blue and yellow make green.'],
+['Which instrument has black and white keys?','Piano','Guitar','Drum','Harp','Each key makes a different note.'],
+['What is a picture you make of yourself called?','Self-portrait','Landscape','Collage','Map','You can look in a mirror to draw one.'],
+['What do we call the speed of music?','Tempo','Pitch','Volume','Rhyme','It can be fast or slow.']],
+high:[
+['Which art movement was Claude Monet part of?','Impressionism','Cubism','Surrealism','Pop Art','It is named after his painting Impression, Sunrise.'],
+['Which musical word means getting gradually louder?','Crescendo','Diminuendo','Staccato','Allegro','Diminuendo means getting quieter.'],
+['Which movement did Picasso and Braque develop?','Cubism','Impressionism','Expressionism','Futurism','It shows objects from several viewpoints at once.'],
+['How many semitones are in an octave?','12','8','7','10','The notes repeat after these.'],
+['What is the strong contrast of light and dark in painting called?','Chiaroscuro','Impasto','Fresco','Sfumato','Caravaggio is famous for it.'],
+['What is a musical pattern repeated again and again called?','Ostinato','Cadence','Modulation','Rubato','Ravel’s Boléro is built on one.']],
+lw:[['DRUM','You bang this to make music'],['PAINT','You use a brush with this'],['GUITAR','An instrument with strings that you strum']],
+hw:[['SONATA','A piece for one or two instruments, in several movements'],['SYMPHONY','A long work for a full orchestra'],['SURREALISM','The dreamlike art movement of Salvador Dalí']],
+ls:['How do you play each instrument?',{'Hit it':['Drum','Xylophone','Gong'],'Blow it':['Flute','Trumpet','Recorder'],'Strum or pluck it':['Guitar','Harp','Ukulele']}],
+hs:['Which period does each composer belong to?',{'Baroque':['Bach','Handel','Vivaldi'],'Classical':['Mozart','Haydn'],'Romantic':['Chopin','Tchaikovsky','Brahms']}]},
+sport:{low:[
+['In which sport do you kick a ball into a goal?','Football','Tennis','Swimming','Golf','Only the goalkeeper can use their hands.'],
+['What do you wear on your feet to run?','Trainers','Gloves','Slippers','A hat','They help you grip the ground.'],
+['Where do you go swimming?','Pool','Road','Library','Kitchen','Always have an adult with you near water.'],
+['What do you hit the ball with in tennis?','Racket','Foot','Stick','Head','It has strings across it.'],
+['Which medal is for first place?','Gold','Silver','Bronze','Copper','Silver is second and bronze is third.'],
+['In which sport do you throw a ball through a hoop?','Basketball','Football','Cricket','Hockey','The hoop is about 3 metres high.']],
+high:[
+['Aerobic respiration needs which gas?','Oxygen','Nitrogen','Hydrogen','Carbon dioxide','Long, steady exercise is mostly aerobic.'],
+['Which muscles are at the front of the thigh?','Quadriceps','Hamstrings','Triceps','Deltoids','They straighten the knee.'],
+['How many events are in a decathlon?','10','5','7','12','A heptathlon has seven.'],
+['Which acid builds up in muscles during hard anaerobic exercise?','Lactic acid','Citric acid','Stomach acid','Amino acid','Breathing hard afterwards helps clear it.'],
+['What does VO₂ max measure?','Maximum oxygen use','Maximum heart size','Muscle strength','Reaction time','It is a good measure of aerobic fitness.'],
+['What is a contraction called when the muscle lengthens?','Eccentric','Concentric','Isometric','Isokinetic','Lowering a weight slowly is an example.']],
+lw:[['BALL','You can throw, kick or bounce it'],['MEDAL','A prize you wear around your neck'],['TENNIS','A game with a racket and a net']],
+hw:[['STAMINA','The ability to keep going for a long time'],['ENDURANCE','Marathon runners need plenty of this'],['DECATHLON','An athletics contest with ten events']],
+ls:['What do you need for each sport?',{'A ball':['Football','Basketball','Tennis'],'Water':['Swimming','Surfing'],'Wheels':['Cycling','Skateboarding']}],
+hs:['Which sport does each word belong to?',{'Tennis':['Deuce','Ace','Love'],'Cricket':['Wicket','Over','Innings'],'Golf':['Birdie','Bogey','Fairway']}]}};
 
-const $=i=>document.getElementById(i),TIME=30,COL=['#ff8a5c','#ffd53d','#b79cf5','#8fd96b'],NAMES=['Orange Ogres','Yellow Yetis','Purple Pixies','Green Goblins'];
+// MATHS: new sums are made up for every game, matched to the exact grade.
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),any=a=>a[R(0,a.length-1)];
+const N=n=>n<0?'−'+-n:''+n;
+const sum=(q,a,fact,unit='')=>{const w=new Set();while(w.size<3){const d=any([1,2,3,5,10,-1,-2,-3,-5,-10]);if(a+d>=0||a<0)w.add(a+d)}return[q,N(a)+unit,...[...w].map(x=>N(x)+unit),fact]};
+const SUMS={
+1:[()=>{const a=R(1,5),b=R(1,5);return sum(`What is ${a} + ${b}?`,a+b,`Start at ${a} and count on ${b}.`)},()=>{const a=R(3,18);return sum(`Which number comes after ${a}?`,a+1,'Counting on one gives the next number.')},()=>{const b=R(1,5),a=b+R(1,4);return sum(`What is ${a} take away ${b}?`,a-b,`Start at ${a} and count back ${b}.`)}],
+2:[()=>{const a=R(11,20),b=R(2,9);return sum(`What is ${a} − ${b}?`,a-b,`Check it: ${a-b} + ${b} = ${a}.`)},()=>{const a=R(3,15);return sum(`What is double ${a}?`,2*a,`${a} + ${a} = ${2*a}.`)},()=>{const a=R(21,79),b=R(3,9);return sum(`What is ${a} + ${b}?`,a+b,'Add the ones first.')}],
+3:[()=>{const a=any([2,3,4,5,10]),b=R(3,10);return sum(`What is ${b} × ${a}?`,a*b,`That is ${b} lots of ${a}.`)},()=>{const a=R(23,68),b=R(14,31);return sum(`What is ${a} + ${b}?`,a+b,'Add the tens and the ones, then put them together.')},()=>{const a=R(2,5);return sum(`How many minutes are in ${a} hours?`,60*a,'There are 60 minutes in one hour.')}],
+4:[()=>{const a=R(6,9),b=R(4,9);return sum(`What is ${a} × ${b}?`,a*b,`So ${a*b} ÷ ${a} = ${b}.`)},()=>{const a=R(4,9),b=R(3,8);return sum(`A rectangle is ${a} cm long and ${b} cm wide. What is its area?`,a*b,'Area is length times width.',' cm²')},()=>{const b=R(3,9),a=R(4,9);return sum(`What is ${a*b} ÷ ${b}?`,a,`Because ${a} × ${b} = ${a*b}.`)}],
+5:[()=>{const p=any([10,25,50]),n=4*R(5,20)*(p===10?5:1);return sum(`What is ${p}% of ${n}?`,n*p/100,p===10?'Divide by 10.':p===25?'Divide by 4.':'Divide by 2.')},()=>{const a=R(1,5),b=R(6,12);return sum(`It is ${a} °C and gets ${b} degrees colder. What is the temperature now?`,a-b,'Count back past zero.',' °C')},()=>{const a=R(112,240),b=R(3,6);return sum(`What is ${a} × ${b}?`,a*b,'Multiply the hundreds, tens and ones, then add.')}],
+6:[()=>{const [t,b]=any([[2,3],[3,4],[2,5],[3,5],[5,6]]),n=b*R(4,12);return sum(`What is ${t}/${b} of ${n}?`,n/b*t,`Divide by ${b}, then multiply by ${t}.`)},()=>{const m=R(6,15),d=R(1,4),e=R(0,1);return sum(`What is the mean of ${m-d}, ${m+e} and ${m+d-e}?`,m,'Add them up and divide by 3.')},()=>{const a=R(2,9),b=R(2,6),c=R(2,6);return sum(`What is ${a} + ${b} × ${c}?`,a+b*c,'Multiply before you add.')}],
+7:[()=>{const a=R(2,7),x=R(2,9),b=R(1,12);return sum(`Solve ${a}x + ${b} = ${a*x+b}. What is x?`,x,`Subtract ${b}, then divide by ${a}.`)},()=>{const a=R(1,3),b=a+R(1,3),k=R(3,9);return sum(`Share ${(a+b)*k} in the ratio ${a}:${b}. How big is the larger share?`,b*k,`There are ${a+b} parts, and each is worth ${k}.`)},()=>{const a=-R(3,9),b=R(2,8);return sum(`What is ${N(a)} × ${b}?`,a*b,'A negative times a positive is negative.')}],
+8:[()=>{const n=any([5,6,8,9,10]);return sum(`What do the interior angles of a ${n}-sided polygon add up to?`,180*(n-2),'Use (n − 2) × 180.',' degrees')},()=>{const n=R(4,9);return sum(`What is 2 to the power of ${n}?`,2**n,`Multiply ${n} twos together.`)},()=>{const m=R(2,9),c=R(1,9);return sum(`What is the gradient of y = ${m}x + ${c}?`,m,'In y = mx + c, the gradient is m.')}],
+9:[()=>{const [a,b,c]=any([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]]);return sum(`A right-angled triangle has short sides of ${a} cm and ${b} cm. How long is the hypotenuse?`,c,`Pythagoras: ${a}² + ${b}² = ${c}².`,' cm')},()=>{const a=R(3,8),b=R(1,6),n=R(10,20);return sum(`The nth term of a sequence is ${a}n + ${b}. What is term number ${n}?`,a*n+b,`Put n = ${n} into the rule.`)},()=>{const x=R(5,12),y=R(1,4);return sum(`If x + y = ${x+y} and x − y = ${x-y}, what is x?`,x,'Add the two equations together to remove y.')}],
+10:[()=>{const p=R(2,5),q=p+R(1,4);return sum(`What is the larger solution of x² − ${p+q}x + ${p*q} = 0?`,q,`It factorises to (x − ${p})(x − ${q}) = 0.`)},()=>{const a=R(2,4),b=R(1,9),x=R(2,5);return sum(`If f(x) = ${a}x² − ${b}, what is f(${x})?`,a*x*x-b,'Square first, then multiply, then subtract.')},()=>{const h=2*R(4,15);return sum(`A right-angled triangle has a 30° angle and a hypotenuse of ${h} cm. How long is the side opposite that angle?`,h/2,'sin 30° is one half.',' cm')}],
+11:[()=>{const a=R(2,5),x=R(2,6);return sum(`What is the gradient of y = ${a}x² when x = ${x}?`,2*a*x,`Differentiate to get ${2*a}x.`)},()=>{const n=any([10,20,30,40]);return sum(`What is the sum of the whole numbers from 1 to ${n}?`,n*(n+1)/2,'Use n(n + 1) ÷ 2.')},()=>{const b=any([4,8,9,16,25,27]),r=b===8||b===27?3:2;return sum(`What is ${b} to the power of 1/${r}?`,Math.round(b**(1/r)),`This is the ${r===3?'cube':'square'} root of ${b}.`)}],
+12:[()=>{const a=R(1,4),b=R(2,5);return sum(`What is the integral of ${2*a}x from x = 0 to x = ${b}?`,a*b*b,`Integrate to get ${a===1?'':a}x², then put in the limits.`)},()=>{const n=R(3,9);return sum(`What is log₂ ${2**n}?`,n,`Because 2 to the power of ${n} is ${2**n}.`)},()=>{const [a,b,c,d]=[R(1,5),R(1,5),R(1,5),R(1,5)];return sum(`What is the scalar (dot) product of (${a}, ${b}) and (${c}, ${d})?`,a*c+b*d,`${a} × ${c} + ${b} × ${d} = ${a*c+b*d}.`)}]};
+
+const STAGE=g=>g<7?`Cambridge Primary, Stage ${g}`:g<10?`Cambridge Lower Secondary, Stage ${g}`:g<12?'Cambridge IGCSE':'Cambridge AS and A Level';
+const zone=g=>g<4?1:g<10?2:3;
+// Everything suitable for grade g in one topic, closest grade first.
+function level(id,kind,g){const t=TOPICS[id],x=EXTRA[id],o=[],add=(l,f)=>l.forEach((d,i)=>o.push([f(i),d]));
+if(kind==='q'){if(SUMS[g]&&id==='maths'){const m={};for(let i=0;i<60&&Object.keys(m).length<12;i++){const d=SUMS[g][i%3]();m[d[0]]=d}add(Object.values(m),()=>g)}
+add(t.q,i=>TAG[id][i]);add(x.low,i=>1+(i>>1));add(x.high,i=>10+(i>>1))}
+if(kind==='w'){add(t.w,i=>[4,5,7,8][i]);add(x.lw,i=>1+i);add(x.hw,i=>10+i)}
+if(kind==='s'){add([t.s],()=>6);add([x.ls],()=>2);add([x.hs],()=>11)}
+const far=k=>k>g?(k-g)*1.5:g-k;
+return mix(o).filter(([k])=>zone(k)===zone(g)||kind!=='s'&&Math.abs(k-g)<2).sort((a,b)=>far(a[0])-far(b[0])).map(a=>a[1])}
+
+const $=i=>document.getElementById(i),COL=['#ff8a5c','#ffd53d','#b79cf5','#8fd96b','#ff9ac1','#6db8ff','#d3dee2','#ee6f61'],NAMES=['Orange Ogres','Yellow Yetis','Purple Pixies','Green Goblins','Pink Phantoms','Blue Blobs','Silver Slimes','Red Rascals'];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const eye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+2}" cy="${y+2}" r="${r*.5}" fill="#0f2f37"/>`;
 const TOPS=['<path d="M24 34 14 8l24 14zM76 34 86 8 62 22z" fill="#fff" stroke="#0f2f37" stroke-width="3"/>','<path d="M50 24V8M34 26 26 12M66 26l8-14" stroke="#0f2f37" stroke-width="5" stroke-linecap="round"/>','<path d="M30 30Q8 22 12 4q22 2 30 20zM70 30Q92 22 88 4 66 6 58 24z" fill="#8a6bd6"/>','<path d="M36 26V12M64 26V12" stroke="#0f2f37" stroke-width="4"/><circle cx="36" cy="10" r="7" fill="#d93a1e"/><circle cx="64" cy="10" r="7" fill="#d93a1e"/>'];
 const EYES=[eye(36,48,11)+eye(64,48,11),eye(50,46,17),eye(30,50,9)+eye(50,44,10)+eye(70,50,9),eye(38,46,13)+eye(66,50,8)];
-const pet=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${TOPS[i]}<path d="M50 20c30 0 38 24 38 48 0 18-4 28-12 28-7 0-7-7-13-7s-6 7-13 7-7-7-13-7-6 7-13 7c-8 0-12-10-12-28 0-24 8-48 38-48z" fill="${COL[i]}"/><path d="M66 23c18 8 22 27 22 45 0 18-4 28-12 28 6-22 4-52-10-73z" fill="#0f2f37" opacity=".16"/>${EYES[i]}<path d="M34 68q16 18 32 0z" fill="#0f2f37"/><path d="M42 68h7v6h-7z" fill="#fff"/></svg>`;
+const pet=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${TOPS[(i+(i>3))%4]}<path d="M50 20c30 0 38 24 38 48 0 18-4 28-12 28-7 0-7-7-13-7s-6 7-13 7-7-7-13-7-6 7-13 7c-8 0-12-10-12-28 0-24 8-48 38-48z" fill="${COL[i]}"/><path d="M66 23c18 8 22 27 22 45 0 18-4 28-12 28 6-22 4-52-10-73z" fill="#0f2f37" opacity=".16"/>${EYES[(i+(i>3?2:0))%4]}<path d="M34 68q16 18 32 0z" fill="#0f2f37"/><path d="M42 68h7v6h-7z" fill="#fff"/></svg>`;
 const flag=n=>`<svg class="flag" viewBox="0 0 150 100" preserveAspectRatio="none" role="img" aria-label="Flag to identify">${FLAGS[n]}</svg>`;
 const WORTH={q:10,w:15,s:20};
 const ALL=Object.keys(TOPICS);
-let S,cfg={n:2,topics:ALL,size:16,timed:true},names=[...NAMES];
+let TIME=30,S,cfg={n:2,grade:6,topics:ALL,size:16,timed:true},names=[...NAMES];
 
+// Board size: [sorting tiles, word tiles, topics needed, columns]. A quarter of the board is surprises.
+const PLAN={16:[2,3,1,4],24:[2,5,2,6],32:[3,6,3,8],40:[4,8,4,8]};
+const fitSize=()=>{while(cfg.size>16&&PLAN[cfg.size][2]>cfg.topics.length)cfg.size-=8};
 function deal(names){
 // Take n items, going round the chosen topics in turn so each one gets a fair share
-const pick=(k,n)=>{const l=mix(cfg.topics).map(id=>mix(k==='s'?[TOPICS[id].s]:TOPICS[id][k]).map(d=>[d,TOPICS[id].n])),o=[];for(let i=0;o.length<n&&l.some(x=>x[i]);i++)for(const x of l)if(x[i]&&o.length<n)o.push(x[i]);return o};
-if(cfg.topics.length<2)cfg.size=16;
-const big=cfg.size===24,total=big?18:12;
-const s=pick('s',2).map(([[title,m],tp])=>{const a={};for(const b in m)a[b]=mix(m[b])[0];return{k:'s',tp,title,a,left:mix(Object.values(a)),sel:''}});
-const w=pick('w',big?5:3).map(([d,tp])=>{let t;do t=mix(d[0]);while(t.join('')===d[0]);return{k:'w',tp,d,t,p:[]}});
+const pick=(k,n)=>{const l=mix(cfg.topics).map(id=>level(id,k,cfg.grade).map(d=>[d,TOPICS[id].n])),o=[];for(let i=0;o.length<n&&l.some(x=>x[i]);i++)for(const x of l)if(x[i]&&o.length<n)o.push(x[i]);return o};
+fitSize();
+const [ns,nw]=PLAN[cfg.size],total=cfg.size*.75;
+const s=pick('s',ns).map(([[title,m],tp])=>{const a={};for(const b in m)a[b]=mix(m[b])[0];return{k:'s',tp,title,a,left:mix(Object.values(a)),sel:''}});
+const w=pick('w',nw).map(([d,tp])=>{let t;do t=mix(d[0]);while(t.join('')===d[0]);return{k:'w',tp,d,t,p:[]}});
 const q=pick('q',total-s.length-w.length).map(([d,tp])=>({k:'q',tp,d,o:mix(d.slice(1,5))}));
-const x=['bonus','oops','swap','steal',...(big?['double','bonus']:[])].map(x=>({k:'x',x}));
+// Any spaces left on the board become surprises
+const X=['bonus','oops','swap','steal','double','bonus'],x=Array.from({length:cfg.size-q.length-w.length-s.length},(_,i)=>({k:'x',x:X[i%6]}));
+TIME=cfg.grade<4?60:30;
 S={...cfg,teams:Array.from({length:cfg.n},(_,i)=>({name:names?.[i]||NAMES[i],pts:0})),turn:0,tiles:mix([...q,...w,...s,...x]),cur:null,done:null,left:TIME};dlg.close();draw()}
 const dlg=$('dlg'),save=()=>{try{localStorage.setItem('kia-team',JSON.stringify(S))}catch(e){}};
 const nm=i=>esc(S.teams[i].name.trim()||NAMES[i]);
-function scores(){$('teams').style.setProperty('--n',S.n);$('teams').innerHTML=S.teams.map((t,i)=>`<div class="team ${i===S.turn?'on':''}">${pet(i)}<div><input id="n${i}" data-i="${i}" maxlength="18" aria-label="Team ${i+1} name" value="${esc(t.name)}"><div class="pts"><button data-i="${i}" data-v="-5" aria-label="Take 5 points from team ${i+1}">−</button><span class="big">${t.pts}</span><button data-i="${i}" data-v="5" aria-label="Give 5 points to team ${i+1}">+</button></div></div></div>`).join('')}
+function scores(){$('teams').style.setProperty('--n',S.n>4?Math.ceil(S.n/2):S.n);$('teams').className=S.n>4?'many':'';$('teams').innerHTML=S.teams.map((t,i)=>`<div class="team ${i===S.turn?'on':''}">${pet(i)}<div><input id="n${i}" data-i="${i}" maxlength="18" aria-label="Team ${i+1} name" value="${esc(t.name)}"><div class="pts"><button data-i="${i}" data-v="-5" aria-label="Take 5 points from team ${i+1}">−</button><span class="big">${t.pts}</span><button data-i="${i}" data-v="5" aria-label="Give 5 points to team ${i+1}">+</button></div></div></div>`).join('')}
 function turn(){$('turn').innerHTML=S.tiles.every(t=>t.open)?'All tiles are open!':`${nm(S.turn)}, pick a tile!${S.teams[S.turn].x2?' Your next right answer counts double.':''}`}
-function draw(){scores();turn();$('board').style.setProperty('--c',S.size===24?6:4);$('board').innerHTML=S.tiles.map((t,i)=>`<button data-t="${i}" style="--t:${COL[(i+Math.floor(i/(S.size===24?6:4)))%4]}" ${t.open?`disabled aria-label="Tile ${i+1}, opened"`:`aria-label="Tile ${i+1}"`}>${t.open?t.by>=0?pet(t.by):'':i+1}</button>`).join('');save()}
-function show(html,to){$('box').innerHTML=html;if(!dlg.open)dlg.showModal();const e=to&&$(to);(e||$('box')).focus()}
+function draw(){scores();turn();$('gr').textContent=`Grade ${S.grade||6}: ${STAGE(S.grade||6)}`;$('board').style.setProperty('--c',PLAN[S.size][3]);$('board').className=S.size>24?'lots':'';$('board').innerHTML=S.tiles.map((t,i)=>`<button data-t="${i}" style="--t:${COL[(i+Math.floor(i/PLAN[S.size][3]))%4]}" ${t.open?`disabled aria-label="Tile ${i+1}, opened"`:`aria-label="Tile ${i+1}"`}>${t.open?t.by>=0?pet(t.by):'':i+1}</button>`).join('');save()}
+function show(html,to,cls=''){dlg.className=cls;$('box').innerHTML=html;if(!dlg.open)dlg.showModal();const e=to&&$(to);(e||$('box')).focus()}
 
 const best=()=>{let b=-1;S.teams.forEach((t,i)=>{if(i!==S.turn&&(b<0||t.pts>S.teams[b].pts))b=i});return b};
 function open(i){const t=S.tiles[i];S.cur=i;S.done=null;S.left=TIME;if(t.k==='x'){const me=S.teams[S.turn],b=best(),o=S.teams[b];S.by=-1;
@@ -344,11 +766,36 @@ show(h,d?'next':to)}
 function letter(i){const t=S.tiles[S.cur],a=t.d[0];if(t.p.length>=a.length||t.p.includes(i))return;t.p.push(i);if(t.p.map(k=>t.t[k]).join('')===a)finish(1,`The word is ${a}.`);else tile()}
 function drop(c,b){const t=S.tiles[S.cur];t.sel='';if(t.a[b]!==c)return finish(0,`${c} does not belong in ${b}. The right groups are shown above.`);t.left=t.left.filter(x=>x!==c);t.left.length?tile():finish(1,'Every card is in the right group.')}
 function next(){S.tiles[S.cur].open=1;S.cur=null;S.turn=(S.turn+1)%S.n;const over=S.tiles.every(t=>t.open);dlg.close();draw();if(over)win();else document.querySelector('#board button:enabled').focus({preventScroll:true})}
-function win(){const m=Math.max(...S.teams.map(t=>t.pts)),w=S.teams.map((t,i)=>i).filter(i=>S.teams[i].pts===m);show(`<div class="hero"><div class="row">${w.map(pet).join('')}</div><h2>${w.map(nm).join(' and ')} ${w.length>1?'tie for the win!':'win!'}</h2><div class="big">${m} points</div><button class="go" id="setup">Play again</button></div>`,'setup')}
-const opt=(k,l,o)=>`<fieldset><legend>${l}</legend><div class="row">${o.map(([v,n])=>`<button id="${k}-${v}" data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${cfg[k]===v}">${n}</button>`).join('')}</div></fieldset>`;
-function topicPicker(){const gs=[...new Set(ALL.map(k=>TOPICS[k].g))];return`<fieldset class="tp"><legend>Topics: ${cfg.topics.length} of ${ALL.length} chosen</legend><div class="row"><button id="tall">Choose all</button><button id="tnone">Clear all</button></div>${gs.map(g=>`<h3>${g}</h3><div class="row">${ALL.filter(k=>TOPICS[k].g===g).map(k=>`<button id="tp-${k}" data-tp="${k}" aria-pressed="${cfg.topics.includes(k)}">${TOPICS[k].n}</button>`).join('')}</div>`).join('')}</fieldset>`}
-function setup(to){if(cfg.topics.length<2)cfg.size=16;const y=dlg.scrollTop;setTimeout(()=>{dlg.scrollTop=to?y:0});show(`<h2>Set up a new game</h2>${opt('n','How many teams?',[[2,'2'],[3,'3'],[4,'4']])}<fieldset><legend>Team names</legend><div class="names">${names.slice(0,cfg.n).map((v,i)=>`<label>${pet(i)}<input id="tn${i}" data-tn="${i}" maxlength="18" aria-label="Team ${i+1} name" placeholder="${NAMES[i]}" value="${esc(v)}"></label>`).join('')}</div></fieldset>${topicPicker()}${opt('size','Tiles on the board'+(cfg.topics.length<2?' (choose 2 or more topics for 24)':''),[[16,'16'],[24,'24']])}${opt('timed','Timer',[[true,'30 seconds'],[false,'No timer']])}<div class="row"><button class="go" id="start" ${cfg.topics.length?'':'disabled'}>Start game</button><button id="cancel">Cancel</button></div>`,to)}
+const place=t=>1+S.teams.filter(o=>o.pts>t.pts).length,NTH=['','1st','2nd','3rd'],nth=n=>NTH[n]||n+'th';
+function win(){const o=S.teams.map((t,i)=>i).sort((a,b)=>S.teams[b].pts-S.teams[a].pts),w=o.filter(i=>place(S.teams[i])===1),top=o.slice(0,3);
+const step=(i,k)=>i===undefined?'':`<div class="p${Math.min(3,place(S.teams[i]))}">${pet(i)}<div><span class="big">${nth(place(S.teams[i]))}</span>${nm(i)}<br>${S.teams[i].pts} points</div></div>`;
+show(`<div class="conf" aria-hidden="true">${Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${any(COL.concat('#fff','#d93a1e'))};animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*7}s"></i>`).join('')}</div><div class="bunting" aria-hidden="true">${Array.from({length:60},(_,i)=>`<i style="background:${COL[i%8]}"></i>`).join('')}</div><div class="banner"><p>${w.length>1?'It’s a tie! Champions:':'Champions!'}</p><h2>${w.map(nm).join(' and ')}</h2></div><div class="podium">${[top[1],top[0],top[2]].map(step).join('')}</div>${o.length>3?`<ul class="rest">${o.slice(3).map(i=>`<li>${nth(place(S.teams[i]))}: ${nm(i)}, ${S.teams[i].pts} points</li>`).join('')}</ul>`:''}<div class="row"><button class="go" id="setup">Play again</button><button id="music">Stop music</button></div>`,'setup','win');play()}
 
+/* Victory tune: an original fanfare made with the browser's own sound, so there is no music file */
+let AC=null,tuneEnd=0;
+const label=()=>{const b=$('music');if(b)b.textContent=AC?'Stop music':'Play music'};
+function hush(){clearTimeout(tuneEnd);if(AC){AC.close().catch(()=>{});AC=null}label()}
+function play(){hush();try{AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume?.();
+const out=AC.createGain(),B=.21,t0=AC.currentTime+.08;out.gain.value=.5;out.connect(AC.destination);
+const note=(m,at,len,type,v)=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+at*B,e=t+len*B;o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setValueAtTime(v*.8,Math.max(t+.02,e-.07));g.gain.linearRampToValueAtTime(0,e);o.connect(g).connect(out);o.start(t);o.stop(e+.02)};
+const nb=AC.createBuffer(1,AC.sampleRate*.12,AC.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length)**3;
+const hit=(at,v)=>{const n=AC.createBufferSource(),g=AC.createGain();n.buffer=nb;g.gain.value=v;n.connect(g).connect(out);n.start(t0+at*B)};
+// Melody as [note, beats]; 0 is a rest. Chords last eight beats each.
+const intro=[[67,1],[67,1],[72,2],[76,2],[79,4],[76,2],[79,4]],
+main=[[84,3],[83,1],[81,2],[79,2],[81,3],[79,1],[77,2],[74,2],[76,2],[79,2],[84,2],[88,2],[86,4],[83,2],[79,2],
+[84,3],[83,1],[81,2],[84,2],[81,2],[77,2],[81,2],[84,2],[83,2],[79,2],[83,2],[86,2],[84,2],[88,2],[91,4]];
+let at=0;for(const [m,l] of [...intro,...main,[96,8]]){if(m){note(m,at,l*.92,'square',.13);note(m-12,at,l*.92,'triangle',.2)}at+=l}
+const chords=[48,48,48,53,48,55,57,53,55,48,48];chords.forEach((c,i)=>{const minor=c===57,s=i*8;for(let k=0;k<8;k+=2)note(c-(k%4?5:12),s+k,1.6,'triangle',.3);for(const n of [0,minor?3:4,7])note(c+12+n,s,7.4,'sawtooth',.03);if(i>1&&i<10)for(let k=0;k<8;k++)hit(s+k,k%4===2?.45:.14)});
+for(let k=0;k<8;k++)hit(8+k,.1+k*.05);
+tuneEnd=setTimeout(hush,at*B*1000+600);label()}catch(e){AC=null;label()}}
+const opt=(k,l,o)=>`<fieldset><legend>${l}</legend><div class="row">${o.map(([v,n,off])=>`<button ${off?'disabled':''} id="${k}-${v}" data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${cfg[k]===v}">${n}</button>`).join('')}</div></fieldset>`;
+function topicPicker(){const gs=[...new Set(ALL.map(k=>TOPICS[k].g))];return`<fieldset class="tp"><legend>Topics: ${cfg.topics.length} of ${ALL.length} chosen</legend><div class="row"><button id="tall">Choose all</button><button id="tnone">Clear all</button></div>${gs.map(g=>`<h3>${g}</h3><div class="row">${ALL.filter(k=>TOPICS[k].g===g).map(k=>`<button id="tp-${k}" data-tp="${k}" aria-pressed="${cfg.topics.includes(k)}">${TOPICS[k].n}</button>`).join('')}</div>`).join('')}</fieldset>`}
+function setup(to){fitSize();const y=dlg.scrollTop;setTimeout(()=>{dlg.scrollTop=to?y:0});show(`<h2>Set up a new game</h2>${opt('n','How many teams?',[2,3,4,5,6,7,8].map(v=>[v,''+v]))}<fieldset><legend>Team names</legend><div class="names">${names.slice(0,cfg.n).map((v,i)=>`<label>${pet(i)}<input id="tn${i}" data-tn="${i}" maxlength="18" aria-label="Team ${i+1} name" placeholder="${NAMES[i]}" value="${esc(v)}"></label>`).join('')}</div></fieldset><fieldset class="tp"><legend>Grade ${cfg.grade}: ${STAGE(cfg.grade)}</legend><div class="grades">${Array.from({length:12},(_,i)=>`<button id="g-${i+1}" data-k="grade" data-v="${i+1}" aria-label="Grade ${i+1}" aria-pressed="${cfg.grade===i+1}">${i+1}</button>`).join('')}</div></fieldset>${topicPicker()}${opt('size','Tiles on the board'+(cfg.topics.length<4?' (choose 4 or more topics to unlock every size)':''),[16,24,32,40].map(v=>[v,''+v,PLAN[v][2]>cfg.topics.length]))}${opt('timed','Timer',[[true,cfg.grade<4?'60 seconds':'30 seconds'],[false,'No timer']])}<div class="row"><button class="go" id="start" ${cfg.topics.length?'':'disabled'}>Start game</button><button id="cancel">Cancel</button></div>`,to)}
+
+const front=$('cover'),going=()=>S.tiles.some(t=>t.open)&&S.tiles.some(t=>!t.open)||S.cur!==null;
+function cover(on){front.hidden=!on;for(const e of document.querySelectorAll('header,main'))e.inert=on;$('resume').hidden=!going();if(on)$('play').focus({preventScroll:true})}
+$('crew').innerHTML=COL.map((_,i)=>pet(i)).join('');
+$('home').onclick=()=>cover(true);$('play').onclick=()=>askNew();$('resume').onclick=()=>{cover(false);if(S.cur!==null)tile()};
 const askNew=()=>{S.teams.forEach((t,i)=>names[i]=t.name);setup()};
 $('new').onclick=askNew;
 $('box').addEventListener('input',e=>{if(e.target.dataset.tn)names[e.target.dataset.tn]=e.target.value});
@@ -360,24 +807,24 @@ $('box').addEventListener('click',e=>{if(skip)return;const b=e.target.closest('b
 if(x.tp){cfg.topics=ALL.filter(k=>cfg.topics.includes(k)!==(k===x.tp));return setup(b.id)}
 if(b?.id==='tall'||b?.id==='tnone'){cfg.topics=b.id==='tall'?ALL:[];return setup(b.id)}
 if(x.k){cfg[x.k]=JSON.parse(x.v);return setup(b.id)}
-if(b?.id==='start')return deal(names.map(n=>n.trim()));if(b?.id==='cancel')return dlg.close();if(b?.id==='setup')return askNew();if(b?.id==='next')return next();
+if(b?.id==='start'){deal(names.map(n=>n.trim()));return cover(false)}if(b?.id==='cancel')return dlg.close();if(b?.id==='music')return AC?hush():play();if(b?.id==='setup'){hush();return askNew()}if(b?.id==='next')return next();
 if(!t||S.done)return;
 if(x.a){t.pick=t.o[+x.a];return finish(t.pick===t.d[1],(t.pick===t.d[1]?'':`The answer is ${t.d[1]}. `)+t.d[5])}
 if(x.l)return letter(+x.l);
 if(b?.id==='undo'){t.p.pop();return tile('undo')}if(b?.id==='wipe'){t.p=[];return tile()}if(b?.id==='pass')return finish(0,`The word is ${t.d[0]}.`);
 if(x.c){t.sel=t.left[+x.c];return tile()}
 const n=e.target.closest('.bin');if(n&&t.sel)drop(t.sel,n.dataset.b)});
-$('box').addEventListener('keydown',e=>{const t=S.tiles[S.cur];if(t?.k!=='w'||S.done||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'){t.p.pop();tile()}else if(/^[a-z]$/i.test(e.key)){const i=t.t.findIndex((l,k)=>l===e.key.toUpperCase()&&!t.p.includes(k));if(i>=0)letter(i)}});
+$('box').addEventListener('keydown',e=>{const t=S.tiles[S.cur];if(!front.hidden||e.target.tagName==='INPUT'||t?.k!=='w'||S.done||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'){t.p.pop();tile()}else if(/^[a-z]$/i.test(e.key)){const i=t.t.findIndex((l,k)=>l===e.key.toUpperCase()&&!t.p.includes(k));if(i>=0)letter(i)}});
 const binAt=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.bin');
 $('box').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c]');if(b&&e.button===0)D={b,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(!D)return;const x=e.clientX-D.x,y=e.clientY-D.y;if(!D.on&&Math.hypot(x,y)<7)return;D.on=1;D.b.classList.add('drag');D.b.style.transform=`translate(${x}px,${y}px)`;const o=binAt(e);document.querySelectorAll('.bin').forEach(n=>n.classList.toggle('over',n===o))});
 addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;if(!d.on||S.done)return;const o=binAt(e);skip=1;setTimeout(()=>skip=0,50);o?drop(S.tiles[S.cur].left[+d.b.dataset.c],o.dataset.b):tile()});
 addEventListener('pointercancel',()=>{if(D){D=null;if(!S.done)tile()}});
 dlg.addEventListener('cancel',e=>{if(S.cur!==null)e.preventDefault()});
-dlg.addEventListener('close',()=>{if(S.cur!==null)tile()});
+dlg.addEventListener('close',()=>{if(!dlg.open)hush();if(S.cur!==null&&front.hidden)tile()});
 let last=Date.now();
-setInterval(()=>{const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;if(document.hidden||!S?.timed||S.cur===null||S.done)return;S.left=Math.max(0,S.left-dt);const b=$('tb');if(b)b.style.width=S.left/TIME*100+'%';if(!S.left){D=null;const t=S.tiles[S.cur];finish(0,'Time is up! '+(t.k==='q'?`The answer is ${t.d[1]}. ${t.d[5]}`:t.k==='w'?`The word is ${t.d[0]}.`:'The right groups are shown above.'))}},100);
-const start=d=>{let s=d?.tiles?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kia-team'))}catch(e){}if(s?.tiles&&s.teams){S=s;cfg={n:s.n,topics:s.topics?.filter(k=>TOPICS[k])||ALL,size:s.size,timed:s.timed};draw();if(S.cur!==null)tile()}else deal()};
+setInterval(()=>{const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;if(document.hidden||!front.hidden||!S?.timed||S.cur===null||S.done)return;S.left=Math.max(0,S.left-dt);const b=$('tb');if(b)b.style.width=S.left/TIME*100+'%';if(!S.left){D=null;const t=S.tiles[S.cur];finish(0,'Time is up! '+(t.k==='q'?`The answer is ${t.d[1]}. ${t.d[5]}`:t.k==='w'?`The word is ${t.d[0]}.`:'The right groups are shown above.'))}},100);
+const start=d=>{let s=d?.tiles?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kia-team'))}catch(e){}if(s?.tiles&&s.teams){S=s;TIME=(s.grade||6)<4?60:30;cfg={n:s.n,grade:s.grade||6,topics:s.topics?.filter(k=>TOPICS[k])||ALL,size:s.size,timed:s.timed};draw();if(d?.tiles&&S.cur!==null)tile()}else deal();cover(!d?.tiles)};
 // On a website (such as GitHub Pages), save a copy for offline play
 try{if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.snapshot?.(()=>S);
