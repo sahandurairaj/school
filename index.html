@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Know-It-All Teams</title>
-<meta name="claude:search" content="A team classroom quiz game for Grades 1 to 12, matched to Cambridge stages. A cartoon cover page opens the game. Two to eight teams take turns opening numbered tiles that hide questions from up to 20 school topics such as maths, physics, chemistry, biology and history, word scrambles, drag and drop sorting challenges and surprise power-ups, and the highest score wins a victory screen with banner, confetti and music. Bright turquoise board with cartoon monster mascots. Also known as a trivia board game, school review game or whiteboard team quiz.">
+<meta name="claude:search" content="A team classroom quiz game for Grades 1 to 12, matched to Cambridge stages. A cartoon cover page opens the game. Two to eight teams take turns opening numbered tiles that hide questions from 20 school topics such as maths, science and history, plus fun topics such as Beyblade X, One Piece, Avengers, Minecraft, football players and famous brands, word scrambles, drag and drop sorting challenges and surprise power-ups, and the highest score wins a victory screen with banner, confetti and music. Bright turquoise board with funny emoji mascots. Also known as a trivia board game, school review game or whiteboard team quiz.">
 <style>
 :root{color-scheme:light dark;--sea:light-dark(#35c4bd,#0a3f45);--card:light-dark(#fff,#123239);--ink:light-dark(#0f2f37,#eefaf8);--red:light-dark(#d93a1e,#ff8468);--onred:light-dark(#fff,#2a0b04);--ok:light-dark(#0b7a45,#6fe0a3);--soft:light-dark(#dff5f3,#1d4d55)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -49,7 +49,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .pts{display:flex;align-items:center;justify-content:space-between;gap:4px}.pts .big{font-size:36px}.pts button{min-width:44px;min-height:44px;padding:0;border:0;font-size:24px}
 #turn{text-align:center;font-size:clamp(22px,3vw,28px);padding:14px 0 12px}
 #teams.many .team{padding:4px 10px;grid-template-columns:52px minmax(0,1fr)}#teams.many .team svg{width:52px;height:52px}#teams.many input{padding:2px 0}#teams.many .big{font-size:28px}
-@media(max-width:760px){#teams.many .team{grid-template-columns:44px minmax(0,1fr)}#teams{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:44px minmax(0,1fr);padding:8px}.team svg{width:44px;height:44px}.pts .big{font-size:30px}.team>div{display:contents}.pts{grid-column:1/-1}.team input{font-size:16px}}
+@media(max-width:760px){#teams.many .team{grid-template-columns:44px minmax(0,1fr)}#teams{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:44px minmax(0,1fr);padding:8px}.team svg{width:44px;height:44px}.pts .big{font-size:30px}.team>div{display:contents}#teams .team input{font-size:16px;grid-column:1/-1;order:-1}}
+@media(max-width:480px){#teams .team,#teams.many .team{grid-template-columns:28px minmax(0,1fr);column-gap:4px}#teams .team svg,#teams.many .team svg{width:28px;height:28px}#teams .pts button{min-width:32px}#teams .pts .big{font-size:24px}}
 </style>
 <header><div><h1>Know-It-All Teams</h1><p id="gr"></p></div><div class="btns"><button id="home">Cover</button><button id="new">New game</button></div></header>
 <main><section id="teams" aria-label="Team scores"></section><h2 id="turn" role="status"></h2>
@@ -63,11 +64,11 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 @media(max-width:600px){#board{--c:4!important}}
 </style>
 <section id="board" aria-label="Game board"></section>
-<p class="how">Pick a tile and answer together. Questions are worth 10 points, word scrambles 15 and sorting challenges 20. Watch out for surprises! Tap a team name to change it, and use + and − to adjust a score.</p></main>
+<p class="how">Pick a tile and answer together. Questions are worth 10 points, word scrambles 15 and sorting challenges 20. Watch out for surprises! Tap a team name to change it, and use + and − to adjust a score. Fun topics are fan-made trivia, not official products, and all names belong to their owners.</p></main>
 <style>
 dialog{width:min(780px,100% - 24px);max-height:94vh;border:4px solid var(--ink);border-radius:26px;background:var(--card);color:var(--ink);padding:clamp(18px,4vw,34px);overflow:auto}dialog::backdrop{background:#062429cc}
 #box{display:grid;gap:18px}#box:focus{outline:0}#box h2{font-size:clamp(26px,4.4vw,38px)}.top,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between}.top svg{width:40px;height:40px;vertical-align:middle}
-.bar{height:16px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.time{display:flex;align-items:center;gap:12px}.time .bar{flex:1}.time b{min-width:2ch;text-align:right;font-size:22px}.bar{height:16px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.ans button{min-height:68px;font-size:20px}.ans .r{background:var(--ok);border-color:var(--ok);color:var(--card)}.ans .w{border-color:var(--red);color:var(--red);text-decoration:line-through}
 .flag{width:180px;height:120px;border:2px solid var(--ink);border-radius:6px}.good{color:var(--ok)}.bad{color:var(--red)}
 .slots,.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.slots span,.tiles button{width:50px;height:56px;padding:0;border-radius:10px;font:400 28px/1 "Lilita One","Arial Black",sans-serif;display:grid;place-items:center}.slots span{border:2px dashed var(--ink)}.slots .on{background:var(--soft);border-style:solid}.tiles button,.tiles button:hover:not(:disabled){background:#ffd53d;color:#0f2f37;border-color:#0f2f37}.tiles button:disabled{opacity:.2}
@@ -702,38 +703,373 @@ const SUMS={
 
 const STAGE=g=>g<7?`Cambridge Primary, Stage ${g}`:g<10?`Cambridge Lower Secondary, Stage ${g}`:g<12?'Cambridge IGCSE':'Cambridge AS and A Level';
 const zone=g=>g<4?1:g<10?2:3;
-// Everything suitable for grade g in one topic, closest grade first.
-function level(id,kind,g){const t=TOPICS[id],x=EXTRA[id],o=[],add=(l,f)=>l.forEach((d,i)=>o.push([f(i),d]));
-if(kind==='q'){if(SUMS[g]&&id==='maths'){const m={};for(let i=0;i<60&&Object.keys(m).length<12;i++){const d=SUMS[g][i%3]();m[d[0]]=d}add(Object.values(m),()=>g)}
-add(t.q,i=>TAG[id][i]);add(x.low,i=>1+(i>>1));add(x.high,i=>10+(i>>1))}
+// Everything suitable for grade g in one topic, closest grade first. With wide=true it also
+// offers nearby grades (or every level of a fun topic), used when the closest ones run out.
+function level(id,kind,g,wide){const t=TOPICS[id],x=EXTRA[id],o=[],add=(l,f)=>l.forEach((d,i)=>o.push([f(i),d]));
+if(kind==='q'){if(SUMS[g]&&id==='maths'){const m={};for(let i=0;i<60&&Object.keys(m).length<12;i++){const d=SUMS[g][i%3]();if(typeof isNew==='undefined'||isNew('q',d))m[d[0]]=d}add(Object.values(m),()=>g)}
+add(t.q,i=>TAG[id][i]);add(x.low,i=>1+(i>>1));add(x.high,i=>10+(i>>1));o.push(...(MORE[id]||[]))}
 if(kind==='w'){add(t.w,i=>[4,5,7,8][i]);add(x.lw,i=>1+i);add(x.hw,i=>10+i)}
 if(kind==='s'){add([t.s],()=>6);add([x.ls],()=>2);add([x.hs],()=>11)}
 const far=k=>k>g?(k-g)*1.5:g-k;
-return mix(o).filter(([k])=>zone(k)===zone(g)||kind!=='s'&&Math.abs(k-g)<2).sort((a,b)=>far(a[0])-far(b[0])).map(a=>a[1])}
+return mix(o).filter(([k])=>zone(k)===zone(g)||kind!=='s'&&Math.abs(k-g)<2||wide&&(FUN[id]||Math.abs(k-g)<4)).sort((a,b)=>far(a[0])-far(b[0])).map(a=>a[1])}
+// FUN TOPICS: trivia only, not part of any syllabus. Same layout as the school topics, but much harder.
+const FUN={
+bey:{n:"Beyblade X",tag:[4,5,5,6,6,7,8,9],
+low:[
+["How many points is a Spin Finish worth?","1","2","3","4","Hasbro calls it a Survivor Finish."],
+["What name does Jaxon Cross use when he wears his mask?","Blader X","Captain Spin","Shadow Dran","Mister Persona","In Japan he is called Kamen X."],
+["Who is the leader of Team Persona?","Robin Kazami","Jaxon Cross","Multi Nana-iro","Khrome Ryugu","He is the beginner of the team, but he is its leader."],
+["Who is Multi Nana-iro’s older sister?","Sigrid","Meiko","Tenka","Robin","Sigrid is a member of Team Pendragon."],
+["Which team was Jaxon in before Team Persona?","Team Pendragon","Team Albatross","Team Zooganic","Team Phantom","Khrome Ryugu leads that team."],
+["In the name Dran Sword 3-60F, which part does 3-60 describe?","Ratchet","Blade","Bit","Launcher","The 3 is its number of contact points, and F is the Flat bit."]],
+q:[
+["In which city does The X tower stand?","Xenon City","Neon City","Metal City","Bey City","Pro teams climb the tower floor by floor."],
+["Which generation of Beyblade is Beyblade X?","Fourth","Second","Third","Fifth","It followed the original, Metal and Burst series."],
+["Which Beyblade is Khrome Ryugu best known for at the start of the show?","Cobalt Drake","Phoenix Wing","Shark Edge","Leon Claw","He later battles with Cobalt Dragoon too."],
+["In which year did Beyblade X toys first go on sale in Japan?","2023","2020","2021","2025","They launched on 15 July that year."],
+["Which team did Robin lead before Team Persona?","Team Albatross","Team Phalanx","Team Rainbow","Team Zodiac","His teammates left him after a crushing defeat."],
+["Which team had Multi Nana-iro as its only member?","Team Rainbow","Team Dreams","Team Albatross","Team Misleaders","The nana-iro in her name means seven colours."],
+["In the name Hells Scythe 4-60T, what does the T stand for?","Taper","Turbo","Triple","Titan","Taper is the name of its bit."],
+["Who is Blader Y?","Khrome Ryugu","Ciel Kaminari","Jaxon Cross","Omega Shiroboshi","Ciel Kaminari is Blader Z."]],
+high:[
+["Which magazine publishes the Beyblade X manga?","CoroCoro Comic","Weekly Shōnen Jump","Weekly Shōnen Magazine","V Jump","It began there in 2023."],
+["Who draws the Beyblade X manga?","Posuka Demizu","Takao Aoki","Hiro Morita","Takafumi Adachi","The writers are Homura Kawamoto and Hikaru Muno."],
+["Who leads Team Zooganic?","Titus Manju","Toguro Okunaga","Jian Strong","Quinn Manju","Quinn Manju led the temporary Team Dreams."],
+["Who is Tenka Shiroboshi’s mother?","Omega Shiroboshi","Karla Konjiki","Yoko Kyubi","Meiko Myoden","She leads Team Zodiac."],
+["Which left-spin Beyblade does Khrome use?","Cobalt Dragoon","Cobalt Drake","Impact Drake","Shelter Drake","He is the first Blader in the story to battle with a left-spin top."],
+["In the name Phoenix Wing 9-60GF, what does GF stand for?","Gear Flat","Giga Force","Grip Flat","Ground Fang","It is a fast bit with a jagged gear shape."]],
+lw:[
+["BALANCE","The type of top that is not just attack, defence or stamina"],
+["CHAMPION","The best Blader of all"],
+["PENDRAGON","The team Khrome leads"]],
+w:[
+["TAPER","The bit on the first Hells Scythe"],
+["COBALT","A metal, and the first half of the name of Khrome’s Beyblade"],
+["DRAGOON","A dragon name used across many Beyblade series"],
+["ALBATROSS","The bird Robin’s first team was named after"]],
+hw:[
+["GORDIUS","The team led by Karla Konjiki"],
+["ZOOGANIC","The team with an animal theme"],
+["YGGDRASIL","The team named after a giant tree in Norse myth"]],
+ls:["Who uses each Beyblade?",{"Jaxon":["Dran Sword","Dran Dagger","Dran Buster"],"Robin":["Hells Scythe","Hells Chain","Hells Hammer"],"Multi":["Wizard Arrow","Knight Shield","Knight Lance"]}],
+s:["Which team is each Blader in?",{"Team Persona":["Robin","Multi","Tenka"],"Team Pendragon":["Khrome","Sigrid","Ciel"],"Team Zooganic":["Titus","Toguro","Jian"]}],
+hs:["Which team is each Blader in?",{"Team Phalanx":["Takumi Ishiyama","Bariki Jinai","Genri Sayo"],"Team Yggdrasil":["Blaze Fujiwara","Zonamos Nekoyama","Yuni Naniwa"],"Team Gordius":["Karla Konjiki","Reiyu Kuwabara","Iwao Gogo"]}]},
+onep:{n:"One Piece",tag:[4,5,5,6,6,7,8,9],
+low:[
+["What is the name of the Straw Hats’ second ship?","Thousand Sunny","Going Merry","Oro Jackson","Moby Dick","Franky designed it, with a lion-like head on the front."],
+["In which year did the One Piece manga begin?","1997","1985","2005","2012","It began in Weekly Shōnen Jump magazine."],
+["Which Straw Hat is a musician and a living skeleton?","Brook","Franky","Jinbe","Usopp","The Revive-Revive Fruit brought him back to life."],
+["Who is the shipwright of the Straw Hat Pirates?","Franky","Usopp","Brook","Zoro","He is a cyborg powered by cola."],
+["Which island does Nico Robin come from?","Ohara","Alabasta","Skypiea","Wano","It was home to a famous library."],
+["What are the ancient stones with mysterious writing called?","Poneglyphs","Log Poses","Vivre Cards","Den Den Mushi","Nico Robin can read them."]],
+q:[
+["Who is Luffy’s grandfather?","Monkey D. Garp","Gol D. Roger","Sengoku","Silvers Rayleigh","He is a hero of the Marines."],
+["Which Devil Fruit did Portgas D. Ace eat?","Flame-Flame Fruit","Smoke-Smoke Fruit","Magma-Magma Fruit","Rumble-Rumble Fruit","Sabo ate it later."],
+["What is the name of Shanks’s ship?","Red Force","Moby Dick","Oro Jackson","Queen Mama Chanter","The Moby Dick belonged to Whitebeard."],
+["Which secret organisation did Crocodile lead?","Baroque Works","Cipher Pol","Germa 66","Revolutionary Army","Its agents used numbers and special days as code names."],
+["In which village did Nami grow up?","Cocoyasi Village","Syrup Village","Foosha Village","Shimotsuki Village","It is known for its tangerine groves."],
+["On which island was Chopper born?","Drum Island","Punk Hazard","Little Garden","Jaya","It is a snowy winter island."],
+["Which white-handled sword did Zoro inherit from Kuina?","Wado Ichimonji","Shusui","Sandai Kitetsu","Yubashiri","Kuina was his childhood rival."],
+["Which crew does Trafalgar Law lead?","Heart Pirates","Kid Pirates","Sun Pirates","Red Hair Pirates","They travel in a submarine called the Polar Tang."]],
+high:[
+["What was the name of Gol D. Roger’s ship?","Oro Jackson","Red Force","Moby Dick","Victoria Punk","It was built by Tom, the master of Franky."],
+["What is Franky’s real name?","Cutty Flam","Iceburg","Tom","Paulie","He took the name Franky as a young shipwright."],
+["What was Nico Robin’s code name in Baroque Works?","Miss All Sunday","Miss Wednesday","Miss Doublefinger","Miss Valentine","Miss Wednesday was really Princess Vivi."],
+["What is the true name of Luffy’s fruit?","Human-Human Fruit, Model: Nika","Human-Human Fruit, Model: Daibutsu","Gum-Gum Fruit, Model: Roger","Dragon-Dragon Fruit, Model: Azure Dragon","Nika is a legendary sun god."],
+["Which sword did Zoro receive in Wano after giving up Shusui?","Enma","Ame no Habakiri","Yoru","Napoleon","It once belonged to Kozuki Oden."],
+["Which crew did Brook belong to before he met Luffy?","Rumbar Pirates","Roger Pirates","Sun Pirates","Rocks Pirates","They left the whale Laboon at Reverse Mountain."]],
+lw:[
+["NAVIGATOR","Nami’s job on the ship"],
+["SHIPWRIGHT","Franky’s job on the ship"],
+["PONEGLYPH","An ancient stone that Robin can read"]],
+w:[
+["ALABASTA","The desert kingdom of Princess Vivi"],
+["SKYPIEA","A land high up in the clouds"],
+["MARINEFORD","The place where the war over Ace was fought"],
+["DRESSROSA","The kingdom once ruled by Doflamingo"]],
+hw:[
+["KATAKURI","Big Mom’s strongest son"],
+["DOFLAMINGO","The string-using villain in a pink feather coat"],
+["WHITEBEARD","He was known as the strongest man in the world"]],
+ls:["What is or was each character?",{"Straw Hat Pirate":["Franky","Brook","Jinbe"],"Warlord of the Sea":["Crocodile","Mihawk","Boa Hancock"],"Marine admiral":["Kizaru","Aokiji","Akainu"]}],
+s:["Which crew does each pirate belong to?",{"Heart Pirates":["Trafalgar Law","Bepo"],"Red Hair Pirates":["Benn Beckman","Yasopp","Lucky Roux"],"Blackbeard Pirates":["Shiryu","Van Augur","Jesus Burgess"]}],
+hs:["Which type of Devil Fruit is each one?",{"Paramecia":["Op-Op Fruit","Flower-Flower Fruit","Chop-Chop Fruit"],"Logia":["Smoke-Smoke Fruit","Sand-Sand Fruit","Ice-Ice Fruit"],"Zoan":["Ox-Ox Fruit","Dog-Dog Fruit","Bird-Bird Fruit"]}]},
+aven:{n:"Avengers",tag:[4,5,5,6,6,7,8,9],
+low:[
+["In which year was the first Avengers film released?","2012","2008","2015","2019","Its villain was Loki."],
+["In which year did the Avengers first appear in comics?","1963","1939","1980","1995","The team was created by Stan Lee and Jack Kirby."],
+["Which Infinity Stone is in Vision’s forehead?","Mind Stone","Time Stone","Soul Stone","Power Stone","It was once hidden inside Loki’s sceptre."],
+["What was the name of Tony Stark’s first AI assistant?","J.A.R.V.I.S.","F.R.I.D.A.Y.","E.D.I.T.H.","K.A.R.E.N.","It was named after his family’s butler."],
+["Who directed Avengers: Endgame?","The Russo brothers","Joss Whedon","Jon Favreau","Taika Waititi","They also directed Infinity War."],
+["On which planet is the Soul Stone found?","Vormir","Titan","Xandar","Morag","The Red Skull guards it."]],
+q:[
+["What is Hawkeye’s real name?","Clint Barton","Sam Wilson","James Rhodes","Scott Lang","He keeps his family secret on a farm."],
+["On which moon was Thanos born?","Titan","Vormir","Knowhere","Morag","It is a moon of Saturn in the real world."],
+["What is the name of the weapon Thor gets in Infinity War?","Stormbreaker","Mjolnir","Hofund","Gungnir","Its handle is made from Groot’s arm."],
+["Which country’s capital does Ultron lift into the sky?","Sokovia","Wakanda","Latveria","Symkaria","Wanda and Pietro come from there."],
+["Which alien army attacks New York in the first film?","Chitauri","Kree","Skrulls","Outriders","Loki leads them through a portal."],
+["What is the name of Captain Marvel’s cat-like companion?","Goose","Chewie","Maverick","Ginger","Goose is really an alien called a Flerken."],
+["What do the Avengers eat at the very end of the first film?","Shawarma","Pizza","Hot dogs","Doughnuts","Tony suggests it right after the battle."],
+["Which song plays as Steve and Peggy finally dance in Endgame?","It’s Been a Long, Long Time","We’ll Meet Again","Moonlight Serenade","In the Mood","It is also heard in Captain America: The Winter Soldier."]],
+high:[
+["How many possible futures does Doctor Strange look at in Infinity War?","14,000,605","14,000,600","1,400,605","40,000,605","The Avengers win in only one of them."],
+["Where was Stormbreaker forged?","Nidavellir","Asgard","Jotunheim","Svartalfheim","Eitri the dwarf made it there."],
+["Which element in his arc reactor poisons Tony in Iron Man 2?","Palladium","Vibranium","Uranium","Plutonium","He creates a new element to replace it."],
+["In which issue of the comic did Captain America join the Avengers?","Issue 4","Issue 1","Issue 10","Issue 16","They found him frozen in ice in 1964."],
+["What is the name of Thanos’s giant warship?","Sanctuary II","Dark Aster","Statesman","Benatar","The Dark Aster belonged to Ronan."],
+["Which army base do Tony and Steve visit in 1970 in Endgame?","Camp Lehigh","Camp Hammond","Fort Stark","The Triskelion","Steve trained there during the war."]],
+lw:[
+["ASGARD","Thor’s home"],
+["GAUNTLET","Thanos wears this on his hand"],
+["VIBRANIUM","A rare metal from Wakanda"]],
+w:[
+["ULTRON","The robot villain built by Tony and Bruce"],
+["HAWKEYE","The archer on the team"],
+["SOKOVIA","The country that gave its name to the Accords"],
+["TESSERACT","The glowing blue cube"]],
+hw:[
+["CHITAURI","The alien army in the first film"],
+["NIDAVELLIR","The home of the dwarves"],
+["STORMBREAKER","The axe that can call the Bifrost"]],
+ls:["What is each one?",{"Hero":["Vision","Falcon","Wasp"],"Villain":["Ultron","Hela","Thanos"],"Place":["Asgard","Wakanda","Vormir"]}],
+s:["Which Infinity Stone is linked to each object?",{"Space Stone":["Tesseract"],"Time Stone":["Eye of Agamotto"],"Reality Stone":["Aether"]}],
+hs:["In which year was each film released?",{"2015":["Age of Ultron","Ant-Man"],"2018":["Infinity War","Black Panther"],"2019":["Endgame","Captain Marvel","Spider-Man: Far From Home"]}]},
+mine:{n:"Minecraft",tag:[4,5,5,6,6,7,8,9],
+low:[
+["How many blocks of dirt fit in one stack?","64","16","32","100","Some items, such as eggs, stack to only 16."],
+["How long is a full Minecraft day in real time?","20 minutes","10 minutes","1 hour","24 hours","That includes the night."],
+["Who created Minecraft?","Markus Persson","Shigeru Miyamoto","Gabe Newell","Satoshi Tajiri","He is known as Notch."],
+["In which year was the full version of Minecraft released?","2011","2005","2014","2018","Microsoft bought its maker, Mojang, in 2014."],
+["What do you combine with an ender pearl to make an Eye of Ender?","Blaze powder","Gunpowder","Redstone dust","Glowstone dust","These eyes lead you to the stronghold."],
+["Which ingots do you mix with netherite scrap to make a netherite ingot?","Gold","Iron","Copper","Silver","You need four scraps and four gold ingots."]],
+q:[
+["Which block gives a villager the librarian job?","Lectern","Bookshelf","Loom","Composter","Librarians can sell enchanted books."],
+["How many wither skeleton skulls do you need to summon the Wither?","3","1","4","5","You also need four blocks of soul sand or soul soil."],
+["Which item do you need to craft a beacon?","Nether star","Ender pearl","Heart of the sea","Totem of undying","You get it by defeating the Wither."],
+["How many Eyes of Ender fill an empty End portal?","12","8","10","16","Some frames may already have an eye in them."],
+["How many bookshelves give an enchanting table full power?","15","10","20","30","They must be one block away from the table."],
+["Which flying mobs attack if you do not sleep for three days?","Phantoms","Vexes","Ghasts","Allays","Their membranes can repair elytra."],
+["What does a pig become when lightning strikes it?","Zombified piglin","Piglin brute","Hoglin","Ravager","A villager struck by lightning becomes a witch."],
+["Since version 1.18, near which height is diamond ore most common?","Y = −59","Y = 11","Y = 0","Y = 64","Y = 11 was the old favourite before the world got deeper."]],
+high:[
+["What is the fewest obsidian blocks that can make a working Nether portal?","10","14","12","8","You can leave out the four corners."],
+["How many health points does the Warden have?","500","200","300","100","That is 250 hearts, more than the Ender Dragon."],
+["How many mineral blocks does a full-power beacon pyramid need?","164","81","128","256","Its four layers have 81, 49, 25 and 9 blocks."],
+["Near which height is ancient debris most common?","Y = 15","Y = 64","Y = 100","Y = −59","It resists explosions, so many players mine for it with beds or TNT."],
+["What was Minecraft first called while it was being made?","Cave Game","Block World","Dig Craft","Infiniminer","Infiniminer was another game that inspired it."],
+["Which musician made the original Minecraft soundtrack?","C418","Lena Raine","Toby Fox","Koji Kondo","His real name is Daniel Rosenfeld."]],
+lw:[
+["OBSIDIAN","You build a Nether portal from this"],
+["NETHERITE","It is even stronger than diamond"],
+["ENCHANTMENT","Magic you add to tools and armour"]],
+w:[
+["ELYTRA","Wings found in End ships"],
+["LECTERN","A stand that holds a book"],
+["SHULKER","A mob that hides in a box-like shell"],
+["GLOWSTONE","A bright block on the ceiling of the Nether"]],
+hw:[
+["AMETHYST","The purple crystal found in geodes"],
+["DEEPSLATE","The dark stone found below Y = 0"],
+["STRONGHOLD","The underground structure with an End portal"]],
+ls:["What is the weakest pickaxe that can mine each ore?",{"Wooden":["Coal ore","Nether quartz ore"],"Stone":["Iron ore","Lapis lazuli ore","Copper ore"],"Iron":["Gold ore","Redstone ore","Emerald ore"]}],
+s:["Which job does each villager block give?",{"Farmer":["Composter"],"Cleric":["Brewing stand"],"Fisherman":["Barrel"]}],
+hs:["Which item is each enchantment for?",{"Sword":["Looting","Sweeping Edge"],"Bow":["Infinity","Punch","Flame"],"Boots":["Feather Falling","Depth Strider","Soul Speed"]}]},
+foot:{n:"Football players",tag:[4,5,5,6,7,7,8,9],
+low:[
+["Who won the 2026 men’s Ballon d’Or?","Harry Kane","Kylian Mbappé","Lamine Yamal","Rodri","He was the first English winner since Michael Owen in 2001."],
+["Who won the Golden Ball for best player at the 2026 men’s World Cup?","Rodri","Lionel Messi","Kylian Mbappé","Lamine Yamal","Spain beat Argentina 1–0 in the final."],
+["Who won the 2026 women’s Ballon d’Or?","Alexia Putellas","Aitana Bonmatí","Alessia Russo","Vicky López","It was her third, matching Aitana Bonmatí."],
+["Who is the only goalkeeper to win the men’s Ballon d’Or?","Lev Yashin","Gianluigi Buffon","Manuel Neuer","Iker Casillas","He won in 1963. The goalkeeper award is named after him."],
+["Who scored the “Hand of God” goal in 1986?","Diego Maradona","Pelé","Michel Platini","Gary Lineker","He scored one of the greatest goals ever in the same match."],
+["Who scored a record 13 goals at one men’s World Cup?","Just Fontaine","Gerd Müller","Pelé","Eusébio","He did it for France in 1958."]],
+q:[
+["At which club did Cristiano Ronaldo start his professional career?","Sporting CP","Benfica","Porto","Manchester United","He moved to Manchester United in 2003."],
+["Who scored a hat-trick in the 2022 men’s World Cup final?","Kylian Mbappé","Lionel Messi","Ángel Di María","Olivier Giroud","France still lost to Argentina on penalties."],
+["Who scored Spain’s winning goal in the 2010 World Cup final?","Andrés Iniesta","David Villa","Xavi","Fernando Torres","It came in extra time against the Netherlands."],
+["Who scored the winning goal in the 2014 World Cup final?","Mario Götze","Thomas Müller","Miroslav Klose","Toni Kroos","He came on as a substitute."],
+["Who is the only African player to win the men’s Ballon d’Or?","George Weah","Didier Drogba","Samuel Eto’o","Mohamed Salah","He later became president of Liberia."],
+["Who scored the winning goal in the 2026 World Cup final?","Ferran Torres","Lamine Yamal","Rodri","Dani Olmo","He scored in extra time against Argentina."],
+["Which player did Zinedine Zidane headbutt in the 2006 World Cup final?","Marco Materazzi","Fabio Cannavaro","Gennaro Gattuso","Francesco Totti","Zidane was sent off in his last match."],
+["How many league goals did Erling Haaland score in his first Premier League season?","36","31","34","41","It broke the Premier League record in 2022–23."]],
+high:[
+["Who won the first Ballon d’Or, in 1956?","Stanley Matthews","Alfredo Di Stéfano","Raymond Kopa","Ferenc Puskás","He was 41 years old."],
+["Who won the first women’s Ballon d’Or, in 2018?","Ada Hegerberg","Megan Rapinoe","Marta","Pernille Harder","Megan Rapinoe won the next one, in 2019."],
+["How many goals did Lionel Messi score in the calendar year 2012?","91","73","85","99","He passed Gerd Müller’s 85 goals from 1972."],
+["Who is the only man to play in three World Cup finals in a row?","Cafu","Pelé","Ronaldo","Lothar Matthäus","He played in 1994, 1998 and 2002."],
+["Which player has scored 17 goals at the Women’s World Cup?","Marta","Birgit Prinz","Abby Wambach","Christine Sinclair","She scored at five different tournaments."],
+["Who scored after just 11 seconds at the 2002 World Cup?","Hakan Şükür","Miroslav Klose","Rivaldo","Ahn Jung-hwan","He scored for Turkey against South Korea."]],
+lw:[
+["MARADONA","Argentina’s captain in 1986"],
+["RONALDINHO","The smiling Brazilian who won the 2005 Ballon d’Or"],
+["BECKENBAUER","The German captain known as Der Kaiser"]],
+w:[
+["ZIDANE","He scored twice in the 1998 World Cup final"],
+["HAALAND","A Norwegian striker who joined Manchester City in 2022"],
+["INIESTA","A Barcelona midfielder who won everything with Spain"],
+["BENZEMA","The French striker who won the 2022 Ballon d’Or"]],
+hw:[
+["PUSKAS","The best goal of the year award is named after this Hungarian"],
+["SHEVCHENKO","The Ukrainian who won the 2004 Ballon d’Or"],
+["LEWANDOWSKI","The Polish striker who once scored five goals in nine minutes"]],
+ls:["Which position is each player known for?",{"Goalkeeper":["Gianluigi Buffon","Manuel Neuer","Lev Yashin"],"Defender":["Paolo Maldini","Virgil van Dijk","Cafu"],"Forward":["Thierry Henry","Marta","Harry Kane"]}],
+s:["Who won the men’s Ballon d’Or in each year?",{"2018":["Luka Modrić"],"2022":["Karim Benzema"],"2024":["Rodri"]}],
+hs:["Which country did each player play for?",{"Netherlands":["Johan Cruyff","Marco van Basten","Ruud Gullit"],"Portugal":["Eusébio","Luís Figo","Rui Costa"],"Croatia":["Luka Modrić","Davor Šuker","Ivan Rakitić"]}]},
+brand:{n:"Famous brands",tag:[4,5,5,6,6,7,8,9],
+low:[
+["Which country does the fashion brand Zara come from?","Spain","Italy","France","Sweden","Its first shop opened in A Coruña in 1975."],
+["Who founded Amazon?","Jeff Bezos","Bill Gates","Elon Musk","Mark Zuckerberg","It started out selling books online."],
+["What does BMW stand for in English?","Bavarian Motor Works","British Motor Works","Berlin Motor Workshop","Big Motor Wheels","It began by making aircraft engines."],
+["Which brand was started by the brother of Adidas’s founder?","Puma","Reebok","Umbro","Fila","Adi and Rudolf Dassler fell out and split their company."],
+["What did Nintendo make when it began in 1889?","Playing cards","Televisions","Bicycles","Radios","It did not make video games until the 1970s."],
+["Which brand began as Blue Ribbon Sports?","Nike","Adidas","New Balance","Under Armour","It changed its name in 1971."]],
+q:[
+["How many rings are in the Audi logo?","4","3","5","6","They stand for four car makers that joined together."],
+["Which company owns Instagram and WhatsApp?","Meta","Alphabet","Microsoft","ByteDance","It used to be called Facebook."],
+["Which country does Red Bull come from?","Austria","United States","Germany","Switzerland","It was inspired by a drink from Thailand."],
+["In which US city did Starbucks open its first shop?","Seattle","New York","Chicago","San Francisco","It opened in 1971."],
+["What is the name of Google’s parent company?","Alphabet","Meta","Oracle","Android","It was created in 2015."],
+["What do the three points of the Mercedes star stand for?","Land, sea and air","Speed, power and style","Past, present and future","Father, son and daughter","They show where its engines would be used."],
+["Which pharmacist invented Coca-Cola in 1886?","John Pemberton","Caleb Bradham","Charles Alderton","Asa Candler","He made it in Atlanta, in the United States."],
+["The name Haribo comes from its founder and which city?","Bonn","Berlin","Bremen","Bordeaux","It is short for Hans Riegel, Bonn."]],
+high:[
+["Who designed the Nike Swoosh?","Carolyn Davidson","Phil Knight","Bill Bowerman","Paul Rand","She was a student and was first paid 35 dollars."],
+["What was Google first called?","BackRub","PageFinder","Googol","WebCrawler","It was renamed Google in 1997."],
+["What name did Jeff Bezos first give to Amazon?","Cadabra","Bookworm","Everything Store","Relentless Books","People misheard it as “cadaver”."],
+["What was Pepsi-Cola first called?","Brad’s Drink","Cola King","Pep Tonic","Carolina Cola","Caleb Bradham invented it in 1893."],
+["What did Lamborghini make before sports cars?","Tractors","Aeroplanes","Motorbikes","Watches","Ferruccio Lamborghini started his car company in 1963."],
+["What does the name Samsung mean in Korean?","Three stars","Big mountain","Bright future","New wave","Its early logos showed three stars."]],
+lw:[
+["MICROSOFT","The company that makes Windows"],
+["VOLKSWAGEN","Its name means “people’s car” in German"],
+["LAMBORGHINI","An Italian car maker with a bull logo"]],
+w:[
+["ROLEX","A Swiss watch brand with a crown logo"],
+["PORSCHE","The maker of the 911 sports car"],
+["STARBUCKS","A coffee chain named after a character in Moby-Dick"],
+["INSTAGRAM","A photo-sharing app launched in 2010"]],
+hw:[
+["PATAGONIA","An outdoor clothing brand named after a region of South America"],
+["BALENCIAGA","A fashion house founded by a Spanish designer"],
+["MITSUBISHI","Its name refers to three diamonds"]],
+ls:["Which country does each brand come from?",{"France":["Louis Vuitton","Renault","Danone"],"Italy":["Gucci","Ferrari","Prada"],"South Korea":["Samsung","Hyundai","LG"]}],
+s:["Which group owns each car brand?",{"Volkswagen Group":["Audi","Porsche","Škoda"],"BMW Group":["Mini","Rolls-Royce"],"Stellantis":["Fiat","Jeep","Peugeot"]}],
+hs:["Which country does each brand come from?",{"Switzerland":["Rolex","Nestlé","Lindt"],"Netherlands":["Philips","TomTom"],"Denmark":["Pandora","Ecco","Bang & Olufsen"]}]}};
+for(const id in FUN){const f=FUN[id];TOPICS[id]={n:f.n,g:'Fun topics',q:f.q,w:f.w,s:f.s};TAG[id]=f.tag;EXTRA[id]=f}
+const HARD=g=>['','Hard','Expert','Master'][zone(g)];
+// MORE QUESTIONS from fact lists. Each row is "grade|thing|answer".
+// ask: question text ($ = thing). back: the same fact asked the other way round. Wrong answers come from the same list.
+const v=(...c)=>c.map((x,i)=>`<path fill="${x}" d="M${i*150/c.length} 0h${150/c.length+.5}v100H${i*150/c.length}z"/>`).join('');
+Object.assign(FLAGS,{Italy:v('#009246','#fff','#ce2b37'),Ireland:v('#169b62','#fff','#ff883e'),Belgium:v('#000','#fae042','#ed2939'),Netherlands:bands('#ae1c28','#fff','#21468b'),Austria:bands('#ed2939','#fff','#ed2939'),Russia:bands('#fff','#0039a6','#d52b1e'),Hungary:bands('#cd2a3e','#fff','#436f4d'),Peru:v('#d91023','#fff','#d91023'),Guinea:v('#ce1126','#fcd116','#009460'),Yemen:bands('#ce1126','#fff','#000'),'Sierra Leone':bands('#1eb53a','#fff','#0072c6'),Denmark:'<path fill="#c8102e" d="M0 0h150v100H0z"/><path fill="#fff" d="M46 0h16v100H46zM0 42h150v16H0z"/>',Finland:'<path fill="#fff" d="M0 0h150v100H0z"/><path fill="#002f6c" d="M42 0h24v100H42zM0 38h150v24H0z"/>',Bangladesh:'<path fill="#006a4e" d="M0 0h150v100H0z"/><circle cx="68" cy="50" r="30" fill="#f42a41"/>',Palau:'<path fill="#4aadd6" d="M0 0h150v100H0z"/><circle cx="66" cy="50" r="29" fill="#ffde00"/>'});
+const LISTS=[
+['cap','What is the capital of $?','$ is the capital of which country?','3|Italy|Rome;3|Germany|Berlin;3|Japan|Tokyo;3|China|Beijing;4|India|New Delhi;4|Greece|Athens;4|Ireland|Dublin;4|Russia|Moscow;4|Portugal|Lisbon;5|Norway|Oslo;5|Sweden|Stockholm;5|Denmark|Copenhagen;5|Belgium|Brussels;5|Austria|Vienna;5|Thailand|Bangkok;5|Kenya|Nairobi;6|Poland|Warsaw;6|Hungary|Budapest;6|Finland|Helsinki;6|South Korea|Seoul;6|Argentina|Buenos Aires;6|Peru|Lima;6|Cuba|Havana;6|Iceland|Reykjavik;7|Vietnam|Hanoi;7|Nepal|Kathmandu;7|Pakistan|Islamabad;7|Bangladesh|Dhaka;7|Chile|Santiago;7|Iraq|Baghdad;7|Iran|Tehran;7|Ukraine|Kyiv;8|Morocco|Rabat;8|Ghana|Accra;8|Nigeria|Abuja;8|Colombia|Bogotá;8|Philippines|Manila;8|Romania|Bucharest;8|Saudi Arabia|Riyadh;9|Croatia|Zagreb;9|Serbia|Belgrade;9|Senegal|Dakar;9|Jordan|Amman;9|Uruguay|Montevideo;9|Ethiopia|Addis Ababa;9|Ecuador|Quito;10|Zambia|Lusaka;10|Latvia|Riga;10|Lithuania|Vilnius;10|Uganda|Kampala;10|Slovenia|Ljubljana;10|Cambodia|Phnom Penh;11|Mongolia|Ulaanbaatar;11|Uzbekistan|Tashkent;11|Azerbaijan|Baku;11|Mali|Bamako;11|Botswana|Gaborone;12|Kyrgyzstan|Bishkek;12|Tajikistan|Dushanbe;12|Suriname|Paramaribo;12|Eritrea|Asmara;12|Fiji|Suva;12|Vanuatu|Port Vila'],
+['chem','What is the chemical symbol for $?','Which element has the symbol $?','5|oxygen|O;5|hydrogen|H;5|carbon|C;6|nitrogen|N;6|helium|He;6|iron|Fe;6|silver|Ag;7|sodium|Na;7|copper|Cu;7|calcium|Ca;7|chlorine|Cl;7|magnesium|Mg;8|potassium|K;8|zinc|Zn;8|lead|Pb;8|tin|Sn;8|sulfur|S;8|aluminium|Al;9|mercury|Hg;9|iodine|I;9|neon|Ne;9|silicon|Si;9|phosphorus|P;9|nickel|Ni;10|bromine|Br;10|manganese|Mn;10|argon|Ar;10|lithium|Li;11|tungsten|W;11|antimony|Sb;11|platinum|Pt;11|cobalt|Co;12|strontium|Sr;12|rubidium|Rb;12|caesium|Cs;12|selenium|Se'],
+['chem','What is usually used to make this: $?','','1|a house brick|Baked clay;1|a car tyre|Rubber;1|a page in a book|Paper;2|a cooking pan|Metal;2|a T-shirt|Cotton;2|a drinking bottle that bends|Plastic;3|a wooden spoon|Wood from trees;3|a woolly scarf|Wool'],
+['chem','What is the atomic number of $?','','10|carbon|6;10|oxygen|8;10|sodium|11;11|iron|26;11|chlorine|17;11|calcium|20;12|copper|29;12|gold|79;12|uranium|92'],
+['animals','What is a baby $ called?','','1|cat|Kitten;1|sheep|Lamb;1|duck|Duckling;1|hen|Chick;2|horse|Foal;2|cow|Calf;2|pig|Piglet;2|lion|Cub;3|kangaroo|Joey;3|swan|Cygnet;3|goose|Gosling;3|owl|Owlet;4|hare|Leveret;4|eel|Elver'],
+['animals','What do we call a group of $?','','4|wolves|Pack;4|bees|Swarm;4|fish|School;5|cows|Herd;5|crows|Murder;6|owls|Parliament;6|whales|Pod;7|meerkats|Mob;8|flamingos|Flamboyance;9|ferrets|Business'],
+['animals','What type of animal is a $?','','10|jellyfish|Cnidarian;10|earthworm|Annelid;11|starfish|Echinoderm;11|lobster|Crustacean;11|scorpion|Arachnid;12|caecilian|Amphibian;12|coelacanth|Bony fish;12|lamprey|Jawless fish'],
+['eng','What is the opposite of $?','','1|big|Small;1|up|Down;1|happy|Sad;1|fast|Slow;1|day|Night;2|full|Empty;2|old|New;2|loud|Quiet;2|open|Closed;2|heavy|Light;3|first|Last;3|strong|Weak;3|early|Late;3|rough|Smooth;4|accept|Refuse;5|arrive|Depart;5|expand|Contract;6|generous|Selfish;6|victory|Defeat;7|artificial|Natural;7|optimistic|Pessimistic'],
+['eng','What is the past tense of $?','','2|run|Ran;2|eat|Ate;2|see|Saw;2|sing|Sang;3|buy|Bought;3|write|Wrote;3|swim|Swam;3|think|Thought;4|catch|Caught;4|freeze|Froze;5|seek|Sought;5|weave|Wove'],
+['eng','What is the plural of $?','','2|child|Children;2|foot|Feet;3|mouse|Mice;3|tooth|Teeth;4|leaf|Leaves;4|goose|Geese;5|ox|Oxen;6|crisis|Crises;7|criterion|Criteria;8|phenomenon|Phenomena;8|appendix (in a book)|Appendices'],
+['eng','Which word means the same as $?','','5|brave|Courageous;5|tired|Weary;6|quick|Rapid;6|huge|Enormous;7|stubborn|Obstinate;7|lonely|Isolated;8|careful|Meticulous;8|talkative|Loquacious;9|short-lived|Ephemeral;9|everywhere|Ubiquitous;10|harmful|Deleterious;10|frank|Candid;10|hard-working|Assiduous;11|wasteful with money|Profligate;11|stingy|Parsimonious;11|calm|Equanimous;12|unclear|Nebulous;12|to make worse|Exacerbate;12|to praise|Extol;12|very happy|Euphoric'],
+['books','Who wrote $?','','3|The Cat in the Hat|Dr. Seuss;3|The Gruffalo|Julia Donaldson;3|Winnie-the-Pooh|A.A. Milne;3|The Very Hungry Caterpillar|Eric Carle;3|Where the Wild Things Are|Maurice Sendak;4|Alice’s Adventures in Wonderland|Lewis Carroll;4|Charlotte’s Web|E.B. White;4|Diary of a Wimpy Kid|Jeff Kinney;5|The Jungle Book|Rudyard Kipling;5|Treasure Island|Robert Louis Stevenson;5|The Secret Garden|Frances Hodgson Burnett;6|The Hobbit|J.R.R. Tolkien;6|Percy Jackson and the Lightning Thief|Rick Riordan;6|Little Women|Louisa May Alcott;7|Dracula|Bram Stoker;7|The Hunger Games|Suzanne Collins;7|The War of the Worlds|H.G. Wells;8|Lord of the Flies|William Golding;8|The Adventures of Huckleberry Finn|Mark Twain;8|Of Mice and Men|John Steinbeck;9|Moby-Dick|Herman Melville;9|Brave New World|Aldous Huxley;10|Beloved|Toni Morrison;10|The Handmaid’s Tale|Margaret Atwood;10|The Old Man and the Sea|Ernest Hemingway;11|Crime and Punishment|Fyodor Dostoevsky;11|One Hundred Years of Solitude|Gabriel García Márquez;11|Middlemarch|George Eliot;12|Ulysses|James Joyce;12|The Trial|Franz Kafka;12|Midnight’s Children|Salman Rushdie;12|Madame Bovary|Gustave Flaubert'],
+['inv','Which machine or tool do you use to $?','','1|wash clothes|Washing machine;1|keep food cold|Fridge;1|cut paper|Scissors;1|talk to someone far away|Telephone;2|clean the carpet|Vacuum cleaner;2|toast bread|Toaster;2|stay dry in the rain|Umbrella;2|dig a hole|Spade;3|tighten a screw|Screwdriver;3|add numbers quickly|Calculator;3|weigh flour|Scales;3|find north|Compass'],
+['inv','Who is best known for inventing or developing $?','','5|the first practical motor car|Karl Benz;5|the hot-air balloon|The Montgolfier brothers;6|the phonograph|Thomas Edison;6|the mercury thermometer|Daniel Fahrenheit;7|the electric battery|Alessandro Volta;7|frozen food packing|Clarence Birdseye;8|the lightning rod|Benjamin Franklin;8|the safety lift|Elisha Otis;9|the diesel engine|Rudolf Diesel;9|the jet engine in Britain|Frank Whittle;10|the AC induction motor|Nikola Tesla;10|radio telegraphy|Guglielmo Marconi;11|the hovercraft|Christopher Cockerell;12|the cyclotron|Ernest Lawrence;12|the first working laser|Theodore Maiman;12|holography|Dennis Gabor;12|Kevlar|Stephanie Kwolek'],
+['his','In which year did this happen: $?','','5|the first person landed on the Moon|1969;5|Columbus reached the Americas|1492;6|the Great Fire of London|1666;6|the Battle of Hastings|1066;6|the United States declared independence|1776;7|India became independent|1947;7|Magna Carta was sealed|1215;7|the Spanish Armada was defeated|1588;8|the Battle of Waterloo|1815;8|the Wall Street Crash|1929;8|the Russian Revolutions|1917;9|the fall of Constantinople|1453;9|the Chernobyl disaster|1986;10|the Suez Crisis|1956;10|Hitler became chancellor of Germany|1933;11|the Berlin Wall was built|1961;11|the People’s Republic of China was founded|1949;12|the Peace of Westphalia|1648;12|the Meiji Restoration began|1868;12|the Treaty of Tordesillas|1494;12|revolutions spread across Europe in the Springtime of Nations|1848'],
+['his','What did people long ago use for this: $?','','1|travelling across the sea|Sailing ships;1|cooking dinner|An open fire;2|sending news|Letters by horse;2|protecting a town|A stone wall;3|telling the time by the Sun|A sundial;3|lighting a room|Oil lamps'],
+['geo','Which continent is $ in?','','3|France|Europe;3|Brazil|South America;3|India|Asia;3|Egypt|Africa;4|Canada|North America;4|Japan|Asia;4|Kenya|Africa;4|Greece|Europe;5|Peru|South America;5|Mexico|North America;5|New Zealand|Oceania;5|Nigeria|Africa;6|Mongolia|Asia;6|Bolivia|South America;6|Jamaica|North America;7|Namibia|Africa;7|Laos|Asia;7|Moldova|Europe;8|Guyana|South America;8|Belize|North America;8|Tonga|Oceania;9|Malawi|Africa;9|Bhutan|Asia'],
+['geo','Which country is $ in?','','5|Mount Fuji|Japan;5|the Taj Mahal|India;5|the Grand Canyon|United States;6|Machu Picchu|Peru;6|Uluru|Australia;6|Mount Kilimanjaro|Tanzania;7|Petra|Jordan;7|Angkor Wat|Cambodia;8|Mount Vesuvius|Italy;10|the Bay of Fundy|Canada;10|the Okavango Delta|Botswana;11|Angel Falls|Venezuela;12|Mount Elbrus|Russia;12|the Danakil Depression|Ethiopia;12|the Cappadocia rock formations|Turkey'],
+['geo','Where would you go to see $?','','1|lots of trees|A forest;1|boats coming in|A harbour;1|tall buildings and busy streets|A city;2|cows and tractors|A farm;2|planes taking off|An airport;2|ice and penguins|Antarctica;3|sand dunes and camels|A desert;3|lava and ash|A volcano'],
+['art','Who created $?','','5|Sunflowers|Vincent van Gogh;5|The Scream|Edvard Munch;6|Girl with a Pearl Earring|Johannes Vermeer;6|the statue of David in Florence|Michelangelo;6|The Persistence of Memory|Salvador Dalí;7|Guernica|Pablo Picasso;7|The Great Wave off Kanagawa|Hokusai;7|The Birth of Venus|Sandro Botticelli;8|The Thinker|Auguste Rodin;8|The Kiss, painted in gold|Gustav Klimt;9|The Night Watch|Rembrandt;9|Campbell’s Soup Cans|Andy Warhol;10|Nighthawks|Edward Hopper;10|American Gothic|Grant Wood;11|The School of Athens|Raphael;12|Las Meninas|Diego Velázquez;12|The Garden of Earthly Delights|Hieronymus Bosch;12|The Arnolfini Portrait|Jan van Eyck'],
+['art','Which colour do you make by mixing $?','','1|red and white|Pink;1|black and white|Grey;2|blue and red|Purple;2|blue and yellow|Green;3|red, yellow and blue|Brown'],
+['art','How do you play a $?','','1|drum|Hit it;1|trumpet|Blow it;2|harp|Pluck it;2|violin|Use a bow;3|tambourine|Shake or tap it;3|piano|Press the keys'],
+['sport','In which sport would you hear the word $?','','4|“slam dunk”|Basketball;4|“home run”|Baseball;4|“wicket”|Cricket;5|“deuce”|Tennis;5|“try”|Rugby;5|“strike” and “spare”|Bowling;6|“checkmate”|Chess;6|“birdie”|Golf;6|“shuttlecock”|Badminton;7|“touchdown”|American football;7|“puck”|Ice hockey;7|“peloton”|Cycling;8|“scrum half”|Rugby;8|“butterfly” stroke|Swimming;9|“ippon”|Judo;9|“googly”|Cricket;10|“parry” and “riposte”|Fencing;10|“libero”|Volleyball;11|“keirin”|Cycling;11|“coxswain”|Rowing;12|“chukka”|Polo;12|“skeleton”|Sledding;12|“telemark” landing|Ski jumping'],
+['sport','What do you need for $?','','1|cycling|A bike;1|skipping|A rope;1|flying high in the wind|A kite;2|skiing|Skis and snow;2|bowling|Pins and a ball;2|climbing|A helmet and rope;3|archery|A bow and arrows;3|ice skating|Skates and ice'],
+['comp','What does $ stand for?','','6|WWW|World Wide Web;6|PC|Personal computer;6|USB|Universal Serial Bus;7|RAM|Random access memory;7|ROM|Read-only memory;7|URL|Uniform resource locator;8|HTML|Hypertext Markup Language;8|LAN|Local area network;8|GPU|Graphics processing unit;9|IP|Internet Protocol;9|PDF|Portable Document Format;10|HTTP|Hypertext Transfer Protocol;10|SQL|Structured Query Language;10|ALU|Arithmetic logic unit;11|DNS|Domain Name System;11|ASCII|American Standard Code for Information Interchange;12|TCP|Transmission Control Protocol;12|RISC|Reduced instruction set computer;12|FIFO|First in, first out'],
+['comp','What do you use to $ on a computer or tablet?','','1|type your name|Keyboard;1|hear music|Speakers;2|record your voice|Microphone;2|take a photo|Camera;3|keep your work for later|Save button;3|remove a mistake|Delete key;4|look for information online|Search engine;4|stop viruses|Antivirus software;5|do sums in a table|Spreadsheet'],
+['comp','What is the denary value of binary $?','','6|11|3;6|100|4;7|110|6;7|1001|9;8|1100|12;8|1111|15;9|10010|18;9|11001|25;10|101010|42;10|110011|51;11|1100100|100;11|10000001|129;12|11001000|200;12|11111010|250'],
+['phys','Which SI unit is used to measure $?','','6|energy|Joule;6|length|Metre;7|mass|Kilogram;7|power|Watt;7|time|Second;8|voltage|Volt;8|resistance|Ohm;8|frequency|Hertz;9|pressure|Pascal;9|temperature|Kelvin;10|electric charge|Coulomb;10|radioactivity|Becquerel;11|magnetic flux density|Tesla;11|magnetic flux|Weber;12|inductance|Henry;12|luminous intensity|Candela;12|amount of substance|Mole'],
+['phys','What kind of force is this: $?','','1|kicking a ball|Push;1|tugging a rope|Pull;2|opening a jar lid|Twist;2|pressing dough flat|Squash'],
+['phys','What helps you with this: $?','','1|seeing in the dark|A torch;1|seeing your own face|A mirror;2|sticking a note to the fridge|A magnet;2|making a toy work without a plug|A battery;3|sliding down faster|A smooth surface;3|stopping a bike|Brakes;4|lifting a heavy load up a slope|A ramp;4|raising a flag|A pulley;5|splitting white light into colours|A prism;5|measuring force|A newton meter'],
+['bio','What is the study of $ called?','','6|plants|Botany;6|animals|Zoology;7|living things and their environment|Ecology;7|tiny living things|Microbiology;8|inheritance and genes|Genetics;8|insects|Entomology;9|birds|Ornithology;9|fungi|Mycology;10|tissues|Histology;10|fish|Ichthyology;11|reptiles and amphibians|Herpetology;11|cells|Cytology;12|animal behaviour|Ethology;12|algae|Phycology;12|classifying living things|Taxonomy'],
+['bio','Which part of a plant does this job: $?','','1|holds the plant up|Stem;1|smells nice and attracts bees|Flower;2|drinks water from the soil|Roots;2|grows into a new plant|Seed;3|holds the seeds of an apple tree|Fruit;4|makes pollen|Stamen;5|receives pollen|Stigma;7|lets gases in and out of a leaf|Stomata;8|carries water upwards|Xylem;9|carries sugars around|Phloem'],
+['bio','What does a $ mainly eat?','','1|rabbit|Grass and leaves;1|bee|Nectar and pollen;2|frog|Insects;2|squirrel|Nuts;3|owl|Mice;3|seal|Fish'],
+['bio','What is the job of this cell part: $?','','8|nucleus|Controls the cell;8|cell membrane|Controls what enters and leaves;9|chloroplast|Carries out photosynthesis;9|vacuole|Stores cell sap;10|ribosome|Makes proteins;11|Golgi apparatus|Modifies and packages proteins;11|lysosome|Digests waste with enzymes;12|smooth endoplasmic reticulum|Makes lipids'],
+['body','What is the everyday name for the $?','','6|cranium|Skull;6|patella|Kneecap;7|sternum|Breastbone;7|clavicle|Collarbone;7|mandible|Lower jaw;8|scapula|Shoulder blade;8|trachea|Windpipe;8|oesophagus|Food pipe;9|phalanges|Finger and toe bones;9|vertebrae|Backbones;10|tympanic membrane|Eardrum;10|epidermis|Outer skin;11|hallux|Big toe;11|coccyx|Tailbone;12|larynx|Voice box;12|erythrocyte|Red blood cell'],
+['body','Which part of your body do you use to $?','','1|hear a bird|Ears;1|taste an ice cream|Tongue;1|bite an apple|Teeth;2|bend your arm|Elbow;2|think|Brain;2|kick a ball|Foot;3|turn your head|Neck;3|bend your leg|Knee;3|stand on tiptoe|Toes'],
+['body','Which organ does this job: $?','','4|pumps blood|Heart;4|takes in oxygen|Lungs;5|churns food with acid|Stomach;5|makes urine|Kidneys;6|makes bile|Liver;6|stores urine|Bladder;9|stores bile|Gall bladder;10|makes insulin|Pancreas;10|absorbs most water from food waste|Large intestine;11|controls body temperature in the brain|Hypothalamus;11|controls balance and movement|Cerebellum;12|filters old red blood cells|Spleen'],
+['space','Which planet is this: $?','','2|the one we live on|Earth;3|the red one|Mars;3|the one closest to the Sun|Mercury;4|the one with the biggest rings|Saturn;5|the smallest|Mercury;5|the furthest from the Sun|Neptune;6|the one with the Great Red Spot|Jupiter;7|the one with Olympus Mons|Mars;8|the one that would float on water|Saturn;9|the one discovered by William Herschel|Uranus'],
+['space','What is it called: $?','','1|a person who goes to space|Astronaut;1|a machine that flies to space|Rocket;2|a group of stars that makes a picture|Constellation;2|a dome where you watch the stars|Planetarium;3|the path a planet takes around the Sun|Orbit;4|a bowl-shaped hole made by a space rock|Crater;5|a ball of ice and dust with a tail|Comet;6|a space rock that lands on Earth|Meteorite;7|the Sun’s outer atmosphere|Corona;8|a system of billions of stars|Galaxy;9|the closest point to the Sun in an orbit|Perihelion;10|a spinning neutron star that sends out pulses|Pulsar;10|a cool, swollen old star|Red giant;11|the faint radiation left over from the Big Bang|Cosmic microwave background;11|unseen matter that holds galaxies together|Dark matter;12|a measure of distance equal to about 3.26 light-years|Parsec;12|the mass limit for a white dwarf|Chandrasekhar limit;12|the diagram of star brightness against temperature|Hertzsprung–Russell diagram'],
+['earth','What is it called: $?','','1|frozen rain in soft flakes|Snow;1|coloured arc in the sky after rain|Rainbow;1|a flash in a storm|Lightning;2|cloud close to the ground|Fog;2|balls of ice that fall in a storm|Hail;2|shaking of the ground|Earthquake;3|a long time with no rain|Drought;3|too much water covering land|Flood;4|a spinning funnel of wind|Tornado;5|a giant wave caused by an earthquake|Tsunami;6|rock breaking down where it stands|Weathering;6|a scientist who studies weather|Meteorologist;7|the point on the surface above an earthquake|Epicentre;8|soil that stays frozen all year|Permafrost;9|the single ancient supercontinent|Pangaea;10|the rigid outer layer made of crust and upper mantle|Lithosphere;11|the weak layer plates move over|Asthenosphere;11|wind-blown fine soil|Loess;12|the slow rebound of land after ice melts|Isostasy;12|the geological epoch that began about 11,700 years ago|Holocene'],
+['anc','Which ancient people are known for $?','','3|mummies|Egyptians;4|gladiator fights|Romans;4|the first Olympic Games|Greeks;5|longships and runes|Vikings;6|building Chichen Itza|Maya;7|Persepolis|Persians;8|purple dye and an early alphabet|Phoenicians;9|the capital Nineveh|Assyrians;10|the city of Babylon under Hammurabi|Babylonians;11|the city of Hattusa|Hittites;12|Linear A writing on Crete|Minoans;12|giant stone heads in Mexico|Olmecs'],
+['anc','Who was the Greek god or goddess of $?','','5|the sea|Poseidon;5|wisdom|Athena;5|love|Aphrodite;6|war|Ares;6|the underworld|Hades;6|the Sun and music|Apollo;7|the hunt|Artemis;7|fire and metalwork|Hephaestus;8|wine|Dionysus;8|the harvest|Demeter;9|messages and travel|Hermes'],
+['anc','What was it for: $?','','1|a stone axe|Cutting things;1|a cave|Shelter;2|a clay pot|Holding food or water;2|a spear|Hunting;3|an aqueduct|Carrying water;3|a pyramid|Burying a pharaoh'],
+['fam','What is $ best known for?','','4|Usain Bolt|Sprinting;5|Walt Disney|Making cartoons;5|Charles Dickens|Writing novels;6|Galileo|Studying the skies with a telescope;6|Joan of Arc|Leading French soldiers;7|Louis Pasteur|Showing that germs cause disease;7|Martin Luther King Jr|Leading the US civil rights movement;8|Emmeline Pankhurst|Fighting for votes for women;8|Stephen Hawking|Explaining black holes;9|Jane Goodall|Studying chimpanzees;9|Simón Bolívar|Freeing South American countries;10|Rachel Carson|Writing Silent Spring;10|Sigmund Freud|Founding psychoanalysis;11|Niels Bohr|His model of the atom;11|Wangari Maathai|Founding the Green Belt Movement;11|John Maynard Keynes|Theories of government spending;12|Srinivasa Ramanujan|Work on number theory;12|Simone de Beauvoir|Writing The Second Sex;12|Thomas Kuhn|The idea of paradigm shifts'],
+['fam','What do we call a person who $?','','1|puts out fires|Firefighter;1|teaches children|Teacher;1|bakes bread|Baker;2|looks after teeth|Dentist;2|looks after sick animals|Vet;2|writes books|Author;3|designs buildings|Architect;3|studies the past|Historian;3|rules a country as king or queen|Monarch'],
+['foot','Which country did or does $ play for?','','2|Robert Lewandowski|Poland;2|Luis Suárez|Uruguay;2|Gareth Bale|Wales;2|Son Heung-min|South Korea;2|Zlatan Ibrahimović|Sweden;2|Didier Drogba|Ivory Coast;6|Sadio Mané|Senegal;6|Petr Čech|Czech Republic;6|Arjen Robben|Netherlands;6|Riyad Mahrez|Algeria;6|Alexis Sánchez|Chile;6|James Rodríguez|Colombia;6|Khvicha Kvaratskhelia|Georgia;11|Hristo Stoichkov|Bulgaria;11|Gheorghe Hagi|Romania;11|Jari Litmanen|Finland;11|Roger Milla|Cameroon;11|Abedi Pele|Ghana;11|Hugo Sánchez|Mexico;11|Teófilo Cubillas|Peru'],
+['foot','Which club plays home games at $?','','2|Old Trafford|Manchester United;2|Anfield|Liverpool;2|the Santiago Bernabéu|Real Madrid;6|the Allianz Arena|Bayern Munich;6|Signal Iduna Park|Borussia Dortmund;6|the Parc des Princes|Paris Saint-Germain;6|La Bombonera|Boca Juniors;11|the Estádio da Luz|Benfica;11|Celtic Park|Celtic;11|Mestalla|Valencia;11|the Diego Armando Maradona Stadium|Napoli;11|De Kuip|Feyenoord'],
+['brand','Which country does $ come from?','','2|Volvo|Sweden;2|Nestlé|Switzerland;2|Hyundai|South Korea;2|Heinz|United States;2|Cadbury|United Kingdom;6|Nokia|Finland;6|Havaianas|Brazil;6|Huawei|China;6|Tata|India;6|Philips|Netherlands;6|Spotify|Sweden;6|Lululemon|Canada;11|Škoda|Czech Republic;11|Swarovski|Austria;11|Billabong|Australia;11|Acer|Taiwan;11|Equinor|Norway'],
+['brand','Who founded or co-founded $?','','2|Microsoft|Bill Gates;2|Facebook|Mark Zuckerberg;2|Apple|Steve Jobs;2|Ford|Henry Ford;6|IKEA|Ingvar Kamprad;6|Virgin|Richard Branson;6|Dell|Michael Dell;6|Walmart|Sam Walton;6|Honda|Soichiro Honda;11|Zara|Amancio Ortega;11|Lego|Ole Kirk Christiansen;11|Nintendo|Fusajiro Yamauchi;11|Sony|Akio Morita;11|Alibaba|Jack Ma;11|KFC|Harland Sanders'],
+['aven','Which actor plays $ in the films?','','2|Iron Man|Robert Downey Jr.;2|Captain America|Chris Evans;2|Thor|Chris Hemsworth;2|Black Widow|Scarlett Johansson;2|Spider-Man|Tom Holland;6|Hawkeye|Jeremy Renner;6|Loki|Tom Hiddleston;6|Doctor Strange|Benedict Cumberbatch;6|Black Panther|Chadwick Boseman;6|Scarlet Witch|Elizabeth Olsen;6|Nick Fury|Samuel L. Jackson;11|Vision|Paul Bettany;11|Falcon|Anthony Mackie;11|Winter Soldier|Sebastian Stan;11|Thanos|Josh Brolin;11|War Machine, from Iron Man 2 onwards|Don Cheadle;11|Nebula|Karen Gillan;11|Wong|Benedict Wong'],
+['aven','What is the real name of $?','','2|Ant-Man in the films|Scott Lang;2|Captain Marvel|Carol Danvers;2|Black Panther|T’Challa;6|Falcon|Sam Wilson;6|War Machine|James Rhodes;6|Winter Soldier|Bucky Barnes;6|Scarlet Witch|Wanda Maximoff;11|Quicksilver|Pietro Maximoff;11|Star-Lord|Peter Quill;11|Red Skull|Johann Schmidt;11|the Wasp in the 2018 film|Hope van Dyne;11|Killmonger, his American name|Erik Stevens'],
+['onep','Which Devil Fruit did $ eat?','','2|Brook|Revive-Revive Fruit;2|Nico Robin|Flower-Flower Fruit;2|Buggy|Chop-Chop Fruit;2|Smoker|Smoke-Smoke Fruit;6|Crocodile|Sand-Sand Fruit;6|Enel|Rumble-Rumble Fruit;6|Trafalgar Law|Op-Op Fruit;6|Doflamingo|String-String Fruit;6|Boa Hancock|Love-Love Fruit;11|Whitebeard|Tremor-Tremor Fruit;11|Big Mom|Soul-Soul Fruit;11|Bartholomew Kuma|Paw-Paw Fruit;11|Gecko Moria|Shadow-Shadow Fruit;11|Akainu|Magma-Magma Fruit;11|Sugar|Hobby-Hobby Fruit;11|Perona|Hollow-Hollow Fruit'],
+['mine','What do you get from smelting $?','','2|sand|Glass;2|cobblestone|Stone;2|raw iron|Iron ingot;6|a cactus|Green dye;6|a clay ball|Brick;6|a wet sponge|Sponge;6|netherrack|Nether brick;11|ancient debris|Netherite scrap;11|a chorus fruit|Popped chorus fruit;11|a sea pickle|Lime dye;11|plain stone|Smooth stone'],
+['mine','Which mob drops this: $?','','2|gunpowder|Creeper;2|string|Spider;2|ink sacs|Squid;6|blaze rods|Blaze;6|a trident|Drowned;6|slimeballs|Slime;6|a shell for making storage boxes|Shulker;11|a totem of undying|Evoker;11|prismarine shards|Guardian;11|membranes for repairing wings|Phantom;11|a saddle, every time|Ravager'],
+['bey','Which team is $ in?','','2|Sigrid Nana-iro|Team Pendragon;2|Multi Nana-iro|Team Persona;2|Titus Manju|Team Zooganic;2|Karla Konjiki|Team Gordius;2|Takumi Ishiyama|Team Phalanx;6|Ciel Kaminari|Team Pendragon;6|Toguro Okunaga|Team Zooganic;6|Blaze Fujiwara|Team Yggdrasil;6|Bariki Jinai|Team Phalanx;6|Tenka Shiroboshi|Team Persona;11|Genri Sayo|Team Phalanx;11|Iwao Gogo|Team Gordius;11|Lantz Roji|Team Zodiac;11|Million Mizu|Team Zodiac;11|Yuni Naniwa|Team Yggdrasil;11|Dokuga Fushoku|Team Misleaders;11|Jian Strong|Team Zooganic;11|Reiyu Kuwabara|Team Gordius'],
+['bey','In a Beyblade name, which bit is shown by the letters $?','','2|F|Flat;2|N|Needle;2|B|Ball;2|T|Taper;6|HN|High Needle;6|LF|Low Flat;6|GB|Gear Ball;6|O|Orb;11|WB|Wall Ball;11|MN|Metal Needle;11|GF|Gear Flat;11|P|Point']];
+const MORE={};
+{const jumble=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);const put=(id,g,d)=>(MORE[id]=MORE[id]||[]).push([+g,d]);
+// Three wrong answers from the same list, closest in difficulty and never the right one
+const wrong=(rows,g,a,i)=>jumble([...new Set(jumble(rows).sort((x,y)=>Math.abs(x[0]-g)-Math.abs(y[0]-g)).map(r=>r[i]).filter(x=>x!==a))].slice(0,5)).slice(0,3);
+const up=t=>t[0].toUpperCase()+t.slice(1);
+for(const [id,ask,back,text] of LISTS){const rows=text.split(';').map(r=>r.split('|'));
+for(const [g,x,a] of rows){put(id,g,[up(ask.replace('$',x)),a,...wrong(rows,g,a,2),`${up(x)}: ${a}.`]);
+if(back)put(id,Math.min(12,+g+1),[back.replace('$',a),up(x),...wrong(rows,g,x,1).map(up),`${up(x)}: ${a}.`])}}
+const fl={Italy:3,Belgium:5,Ireland:4,Netherlands:6,Austria:6,Russia:5,Denmark:4,Finland:6,Hungary:7,Peru:7,Bangladesh:8,Guinea:10,Yemen:11,'Sierra Leone':11,Palau:12},no={Italy:['Mexico','Portugal','Hungary'],Ireland:['Italy','India','Niger'],Belgium:['Germany','Romania','Spain'],Netherlands:['France','Croatia','Czechia'],Austria:['Latvia','Poland','Switzerland'],Russia:['Slovakia','France','Serbia'],Hungary:['Italy','Bulgaria','Iran'],Peru:['Canada','Chile','Bolivia'],Guinea:['Cameroon','Senegal','Ghana'],Yemen:['Syria','Egypt','Iraq'],'Sierra Leone':['Gabon','Lesotho','Uzbekistan'],Denmark:['Norway','Iceland','England'],Finland:['Greece','Estonia','Iceland'],Bangladesh:['Japan','Pakistan','Laos'],Palau:['Japan','Ukraine','Kazakhstan']};
+for(const c in fl)put('flags',fl[c],[FQ,c,...no[c],`This is the flag of ${c}.`,c])}
 
-const $=i=>document.getElementById(i),COL=['#ff8a5c','#ffd53d','#b79cf5','#8fd96b','#ff9ac1','#6db8ff','#d3dee2','#ee6f61'],NAMES=['Orange Ogres','Yellow Yetis','Purple Pixies','Green Goblins','Pink Phantoms','Blue Blobs','Silver Slimes','Red Rascals'];
+const $=i=>document.getElementById(i),COL=['#ff8a5c','#ffd53d','#b79cf5','#8fd96b','#ff9ac1','#6db8ff','#d3dee2','#ee6f61'],NAMES=['PHAT GUS','SIDAWGG','JUS# NOTHING','DA DUDS','SUGAR RUSH','CHEESE CAKE','DUMY STRAT','IM SOWEY'],OLD=['Orange Ogres','Yellow Yetis','Purple Pixies','Green Goblins','Pink Phantoms','Blue Blobs','Silver Slimes','Red Rascals'];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const eye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+2}" cy="${y+2}" r="${r*.5}" fill="#0f2f37"/>`;
-const TOPS=['<path d="M24 34 14 8l24 14zM76 34 86 8 62 22z" fill="#fff" stroke="#0f2f37" stroke-width="3"/>','<path d="M50 24V8M34 26 26 12M66 26l8-14" stroke="#0f2f37" stroke-width="5" stroke-linecap="round"/>','<path d="M30 30Q8 22 12 4q22 2 30 20zM70 30Q92 22 88 4 66 6 58 24z" fill="#8a6bd6"/>','<path d="M36 26V12M64 26V12" stroke="#0f2f37" stroke-width="4"/><circle cx="36" cy="10" r="7" fill="#d93a1e"/><circle cx="64" cy="10" r="7" fill="#d93a1e"/>'];
-const EYES=[eye(36,48,11)+eye(64,48,11),eye(50,46,17),eye(30,50,9)+eye(50,44,10)+eye(70,50,9),eye(38,46,13)+eye(66,50,8)];
-const pet=i=>`<svg viewBox="0 0 100 100" aria-hidden="true">${TOPS[(i+(i>3))%4]}<path d="M50 20c30 0 38 24 38 48 0 18-4 28-12 28-7 0-7-7-13-7s-6 7-13 7-7-7-13-7-6 7-13 7c-8 0-12-10-12-28 0-24 8-48 38-48z" fill="${COL[i]}"/><path d="M66 23c18 8 22 27 22 45 0 18-4 28-12 28 6-22 4-52-10-73z" fill="#0f2f37" opacity=".16"/>${EYES[(i+(i>3?2:0))%4]}<path d="M34 68q16 18 32 0z" fill="#0f2f37"/><path d="M42 68h7v6h-7z" fill="#fff"/></svg>`;
+const FACES=['🐷','🐶','🤷','🤡','🤪','🍰','🥴','🥺'];
+const face=e=>`<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="52" font-size="78" text-anchor="middle" dominant-baseline="central">${e}</text></svg>`,pet=i=>face(FACES[i]);
 const flag=n=>`<svg class="flag" viewBox="0 0 150 100" preserveAspectRatio="none" role="img" aria-label="Flag to identify">${FLAGS[n]}</svg>`;
 const WORTH={q:10,w:15,s:20};
-const ALL=Object.keys(TOPICS);
-let TIME=30,S,cfg={n:2,grade:6,topics:ALL,size:16,timed:true},names=[...NAMES];
+const ALL=Object.keys(TOPICS),SCHOOL=ALL.filter(k=>!FUN[k]),PLAY=Object.keys(FUN);
+const about=(g,tp=ALL)=>`Grade ${g}: ${tp.some(k=>!FUN[k])?STAGE(g):HARD(g)+' level'}`;
+let TIME=30,S,cfg={n:8,grade:6,topics:SCHOOL,size:40,timed:true},names=[...NAMES];
 
+// Questions already opened in any game on this device, so they are not asked again: {key: order seen}
+let seen={},turnNo=0;try{seen=JSON.parse(localStorage.getItem('kia-seen'))||{};turnNo=Math.max(0,...Object.values(seen))}catch(e){}
+const keepSeen=()=>{try{localStorage.setItem('kia-seen',JSON.stringify(seen))}catch(e){}};
+const keyOf=(k,d)=>{const t=k==='s'?d[0]+Object.keys(d[1]):k==='w'?d[0]:d[0]+d[1]+(d[6]||'');let h=5381;for(const c of t)h=(h*33^c.codePointAt(0))>>>0;return k+h.toString(36)};
+const answerOf=(k,d)=>{const t=(k==='w'?d[0]:d[1]).toLowerCase().replace(/^(the|a|an) /,'');return /\d/.test(t)?'':t};
+const isNew=(k,d)=>!seen[keyOf(k,d)];
+const newLeft=()=>{let n=0;for(const id of cfg.topics)for(const k of 'qws')for(const d of level(id,k,cfg.grade,true))if(isNew(k,d)&&!(id==='maths'&&k==='q'&&!TOPICS.maths.q.includes(d)))n++;return n};
 // Board size: [sorting tiles, word tiles, topics needed, columns]. A quarter of the board is surprises.
 const PLAN={16:[2,3,1,4],24:[2,5,2,6],32:[3,6,3,8],40:[4,8,4,8]};
 const fitSize=()=>{while(cfg.size>16&&PLAN[cfg.size][2]>cfg.topics.length)cfg.size-=8};
 function deal(names){
-// Take n items, going round the chosen topics in turn so each one gets a fair share
-const pick=(k,n)=>{const l=mix(cfg.topics).map(id=>level(id,k,cfg.grade).map(d=>[d,TOPICS[id].n])),o=[];for(let i=0;o.length<n&&l.some(x=>x[i]);i++)for(const x of l)if(x[i]&&o.length<n)o.push(x[i]);return o};
 fitSize();
 const [ns,nw]=PLAN[cfg.size],total=cfg.size*.75;
-const s=pick('s',ns).map(([[title,m],tp])=>{const a={};for(const b in m)a[b]=mix(m[b])[0];return{k:'s',tp,title,a,left:mix(Object.values(a)),sel:''}});
-const w=pick('w',nw).map(([d,tp])=>{let t;do t=mix(d[0]);while(t.join('')===d[0]);return{k:'w',tp,d,t,p:[]}});
-const q=pick('q',total-s.length-w.length).map(([d,tp])=>({k:'q',tp,d,o:mix(d.slice(1,5))}));
+const cand={},used=new Set(),answers=new Set();
+const load=(wide,ids=cfg.topics)=>{for(const k of 'swq')cand[k]=mix(ids).map(id=>level(id,k,cfg.grade,wide).map(d=>({d,tp:TOPICS[id].n,id:keyOf(k,d),a:k==='s'?'':answerOf(k,d)})))};
+load(false);
+// Take n unused items, going round the topics in turn. With again=true, the ones seen longest ago may return.
+const take=(k,n,again)=>{const o=[];if(again)cand[k].forEach(l=>l.sort((x,y)=>(seen[x.id]||0)-(seen[y.id]||0)));
+for(let go=1;go&&o.length<n;){go=0;for(const l of cand[k]){if(o.length>=n)break;const c=l.find(x=>!used.has(x.id)&&!(x.a&&answers.has(x.a))&&(again||!seen[x.id]));if(c){used.add(c.id);if(c.a)answers.add(c.a);o.push(c);go=1}}}return o};
+const got={s:take('s',ns),w:take('w',nw)},left=()=>total-got.s.length-got.w.length-(got.q?.length||0);
+got.q=take('q',left());
+const fill=again=>{for(const k of 'qws')if(left()>0)got[k].push(...take(k,left(),again))};
+fill(false);if(left()>0){load(true);fill(false)}
+// Chosen topics used up: bring in new questions from other topics, then fresh maths, before any repeat
+if(left()>0){load(false,(cfg.topics.some(t=>FUN[t])?PLAY:SCHOOL).filter(t=>!cfg.topics.includes(t)));fill(false)}
+if(left()>0){load(false,SCHOOL);fill(false)}
+for(let i=0;i<9&&left()>0;i++){load(false,['maths']);fill(false)}
+if(left()>0){load(false);fill(true)}
+const s=got.s.map(({d:[title,m],tp,id})=>{const a={};for(const b in m)a[b]=mix(m[b])[0];return{k:'s',id,tp,title,a,left:mix(Object.values(a)),sel:''}});
+const w=got.w.map(({d,tp,id})=>{let t;do t=mix(d[0]);while(t.join('')===d[0]);return{k:'w',id,tp,d,t,p:[]}});
+const q=got.q.map(({d,tp,id})=>({k:'q',id,tp,d,o:mix(d.slice(1,5))}));
 // Any spaces left on the board become surprises
 const X=['bonus','oops','swap','steal','double','bonus'],x=Array.from({length:cfg.size-q.length-w.length-s.length},(_,i)=>({k:'x',x:X[i%6]}));
 TIME=cfg.grade<4?60:30;
@@ -742,26 +1078,28 @@ const dlg=$('dlg'),save=()=>{try{localStorage.setItem('kia-team',JSON.stringify(
 const nm=i=>esc(S.teams[i].name.trim()||NAMES[i]);
 function scores(){$('teams').style.setProperty('--n',S.n>4?Math.ceil(S.n/2):S.n);$('teams').className=S.n>4?'many':'';$('teams').innerHTML=S.teams.map((t,i)=>`<div class="team ${i===S.turn?'on':''}">${pet(i)}<div><input id="n${i}" data-i="${i}" maxlength="18" aria-label="Team ${i+1} name" value="${esc(t.name)}"><div class="pts"><button data-i="${i}" data-v="-5" aria-label="Take 5 points from team ${i+1}">−</button><span class="big">${t.pts}</span><button data-i="${i}" data-v="5" aria-label="Give 5 points to team ${i+1}">+</button></div></div></div>`).join('')}
 function turn(){$('turn').innerHTML=S.tiles.every(t=>t.open)?'All tiles are open!':`${nm(S.turn)}, pick a tile!${S.teams[S.turn].x2?' Your next right answer counts double.':''}`}
-function draw(){scores();turn();$('gr').textContent=`Grade ${S.grade||6}: ${STAGE(S.grade||6)}`;$('board').style.setProperty('--c',PLAN[S.size][3]);$('board').className=S.size>24?'lots':'';$('board').innerHTML=S.tiles.map((t,i)=>`<button data-t="${i}" style="--t:${COL[(i+Math.floor(i/PLAN[S.size][3]))%4]}" ${t.open?`disabled aria-label="Tile ${i+1}, opened"`:`aria-label="Tile ${i+1}"`}>${t.open?t.by>=0?pet(t.by):'':i+1}</button>`).join('');save()}
+function draw(){scores();turn();$('gr').textContent=about(S.grade||6,S.topics);$('board').style.setProperty('--c',PLAN[S.size][3]);$('board').className=S.size>24?'lots':'';$('board').innerHTML=S.tiles.map((t,i)=>`<button data-t="${i}" style="--t:${COL[(i+Math.floor(i/PLAN[S.size][3]))%4]}" ${t.open?`disabled aria-label="Tile ${i+1}, opened"`:`aria-label="Tile ${i+1}"`}>${t.open?t.by>=0?pet(t.by):'':i+1}</button>`).join('');save()}
 function show(html,to,cls=''){dlg.className=cls;$('box').innerHTML=html;if(!dlg.open)dlg.showModal();const e=to&&$(to);(e||$('box')).focus()}
 
 const best=()=>{let b=-1;S.teams.forEach((t,i)=>{if(i!==S.turn&&(b<0||t.pts>S.teams[b].pts))b=i});return b};
-function open(i){const t=S.tiles[i];S.cur=i;S.done=null;S.left=TIME;if(t.k==='x'){const me=S.teams[S.turn],b=best(),o=S.teams[b];S.by=-1;
+// Word and sorting tiles take longer, so they get twice the time
+const limit=()=>TIME*(S.tiles[S.cur]?.k==='q'?1:2);
+function open(i){const t=S.tiles[i];if(t.id){seen[t.id]=++turnNo;keepSeen()}S.cur=i;S.done=null;S.left=limit();if(t.k==='x'){const me=S.teams[S.turn],b=best(),o=S.teams[b];S.by=-1;
 if(t.x==='bonus'){me.pts+=20;S.done=['Treasure!','+20','Free points for your team.']}
 if(t.x==='oops'){const v=Math.max(0,Math.min(10,me.pts));me.pts-=v;S.done=['Oh no, a banana skin!','−'+v,v?'You slipped and dropped some points.':'Lucky! You had no points to lose.']}
 if(t.x==='swap'){[me.pts,o.pts]=[o.pts,me.pts];S.done=['Switcheroo!','Swap',`You swapped scores with ${nm(b)}.`]}
-if(t.x==='steal'){const v=Math.max(0,Math.min(10,o.pts));o.pts-=v;me.pts+=v;S.done=['Sneaky monster!','+'+v,v?`You took ${v} points from ${nm(b)}.`:`${nm(b)} had nothing to steal.`]}
+if(t.x==='steal'){const v=Math.max(0,Math.min(10,o.pts));o.pts-=v;me.pts+=v;S.done=['Sneaky thief!','+'+v,v?`You took ${v} points from ${nm(b)}.`:`${nm(b)} had nothing to steal.`]}
 if(t.x==='double'){me.x2=1;S.done=['Double up!','×2','Your next right answer counts double.']}
 scores()}tile();save()}
 function finish(ok,msg){const t=S.tiles[S.cur],me=S.teams[S.turn];let v=0;if(ok){v=WORTH[t.k]*(me.x2?2:1);me.x2=0;me.pts+=v;t.by=S.turn}S.done=[ok?1:0,v,msg];scores();tile();save()}
 function tile(to){const t=S.tiles[S.cur],d=S.done;
-if(t.k==='x')return show(`<div class="hero">${pet(S.turn)}<h2>${d[0]}</h2><div class="big">${d[1]}</div><p>${d[2]}</p><button class="go" id="next">Back to the board</button></div>`,'next');
+if(t.k==='x')return show(`<div class="hero">${face({bonus:'🤑',oops:'🍌',swap:'🙃',steal:'😈',double:'🤯'}[t.x])}<h2>${d[0]}</h2><div class="big">${d[1]}</div><p>${d[2]}</p><button class="go" id="next">Back to the board</button></div>`,'next');
 let h=`<div class="top"><span>${pet(S.turn)} ${nm(S.turn)}</span><span>${t.tp?t.tp+', ':''}${WORTH[t.k]*(S.teams[S.turn].x2?2:1)} points</span></div>`;if(d)h=`<div class="top"><span>${pet(S.turn)} ${nm(S.turn)}</span></div>`;
-if(S.timed&&!d)h+=`<div class="bar" aria-hidden="true"><i id="tb" style="width:${S.left/TIME*100}%"></i></div>`;
+if(S.timed&&!d)h+=`<div class="time" aria-hidden="true"><div class="bar"><i id="tb" style="width:${S.left/limit()*100}%"></i></div><b id="ts">${Math.ceil(S.left)}</b></div>`;
 if(t.k==='q')h+=`${t.d[6]?flag(t.d[6]):''}<h2>${t.d[0]}</h2><div class="ans">${t.o.map((a,i)=>`<button data-a="${i}" ${d?'disabled':''} class="${d?a===t.d[1]?'r':a===t.pick?'w':'':''}">${a}</button>`).join('')}</div>`;
-if(t.k==='w')h+=`<h2>${t.d[1]}</h2><div class="slots" role="img" aria-label="Your word so far: ${t.p.map(i=>t.t[i]).join(' ')||'empty'}">${[...t.d[0]].map((l,i)=>`<span class="${d||i<t.p.length?'on':''}">${d?l:t.t[t.p[i]]||''}</span>`).join('')}</div>${d?'':`<div class="tiles">${t.t.map((l,i)=>`<button id="l${i}" data-l="${i}" ${t.p.includes(i)?'disabled':''}>${l}</button>`).join('')}</div><p class="bad" role="status">${t.p.length===t.t.length?'Not quite. Undo some letters and try again.':''}</p><div class="row"><button id="undo">Undo letter</button><button id="wipe">Clear</button><button id="pass">Give up</button></div>`}`;
+if(t.k==='w')h+=`<h2>${t.d[1]}</h2><div class="slots" role="img" aria-label="Your word so far: ${t.p.map(i=>t.t[i]).join(' ')||'empty'}">${[...t.d[0]].map((l,i)=>`<span class="${d||i<t.p.length?'on':''}">${d?l:t.t[t.p[i]]||''}</span>`).join('')}</div>${d?'':`<div class="tiles">${t.t.map((l,i)=>`<button id="l${i}" data-l="${i}" ${t.p.includes(i)?'disabled':''}>${l}</button>`).join('')}</div><p class="bad" role="status">${t.p.length===t.t.length?'Not quite. Undo some letters and try again.':'<span style="color:var(--ink)">Tap the letters in order. It checks itself after the last letter.</span>'}</p><div class="row"><button id="undo">Undo letter</button><button id="wipe">Clear</button><button id="pass">Skip this word</button></div>`}`;
 if(t.k==='s')h+=`<h2>${t.title}</h2>${d?'':`<p>Drag each card to its group, or tap the card and then the group. One mistake ends your turn!</p><div class="cards">${t.left.map((c,i)=>`<button data-c="${i}" aria-pressed="${t.sel===c}">${c}</button>`).join('')}</div>`}<div class="bins">${Object.keys(t.a).map(b=>`<div class="bin" data-b="${b}"><button ${d?'disabled':''}>${b}</button>${d||!t.left.includes(t.a[b])?`<span>${t.a[b]}</span>`:''}</div>`).join('')}</div>`;
-if(d)h+=`<p role="status"><b class="${d[0]?'good':'bad'}">${d[0]?`Correct! +${d[1]} points.`:'No points this time.'}</b> ${d[2]}</p><div class="row"><button class="go" id="next">Back to the board</button></div>`;
+if(d)h+=`<p role="status"><b class="${d[0]?'good':'bad'}">${d[0]?`Correct! +${d[1]} points.`:'No points this time.'}</b> ${d[2]}</p><div class="row"><button class="go" id="next">Back to the board</button>${d[0]?'':'<button id="award">We got it right: give points</button>'}</div>`;
 show(h,d?'next':to)}
 function letter(i){const t=S.tiles[S.cur],a=t.d[0];if(t.p.length>=a.length||t.p.includes(i))return;t.p.push(i);if(t.p.map(k=>t.t[k]).join('')===a)finish(1,`The word is ${a}.`);else tile()}
 function drop(c,b){const t=S.tiles[S.cur];t.sel='';if(t.a[b]!==c)return finish(0,`${c} does not belong in ${b}. The right groups are shown above.`);t.left=t.left.filter(x=>x!==c);t.left.length?tile():finish(1,'Every card is in the right group.')}
@@ -789,8 +1127,8 @@ const chords=[48,48,48,53,48,55,57,53,55,48,48];chords.forEach((c,i)=>{const min
 for(let k=0;k<8;k++)hit(8+k,.1+k*.05);
 tuneEnd=setTimeout(hush,at*B*1000+600);label()}catch(e){AC=null;label()}}
 const opt=(k,l,o)=>`<fieldset><legend>${l}</legend><div class="row">${o.map(([v,n,off])=>`<button ${off?'disabled':''} id="${k}-${v}" data-k="${k}" data-v='${JSON.stringify(v)}' aria-pressed="${cfg[k]===v}">${n}</button>`).join('')}</div></fieldset>`;
-function topicPicker(){const gs=[...new Set(ALL.map(k=>TOPICS[k].g))];return`<fieldset class="tp"><legend>Topics: ${cfg.topics.length} of ${ALL.length} chosen</legend><div class="row"><button id="tall">Choose all</button><button id="tnone">Clear all</button></div>${gs.map(g=>`<h3>${g}</h3><div class="row">${ALL.filter(k=>TOPICS[k].g===g).map(k=>`<button id="tp-${k}" data-tp="${k}" aria-pressed="${cfg.topics.includes(k)}">${TOPICS[k].n}</button>`).join('')}</div>`).join('')}</fieldset>`}
-function setup(to){fitSize();const y=dlg.scrollTop;setTimeout(()=>{dlg.scrollTop=to?y:0});show(`<h2>Set up a new game</h2>${opt('n','How many teams?',[2,3,4,5,6,7,8].map(v=>[v,''+v]))}<fieldset><legend>Team names</legend><div class="names">${names.slice(0,cfg.n).map((v,i)=>`<label>${pet(i)}<input id="tn${i}" data-tn="${i}" maxlength="18" aria-label="Team ${i+1} name" placeholder="${NAMES[i]}" value="${esc(v)}"></label>`).join('')}</div></fieldset><fieldset class="tp"><legend>Grade ${cfg.grade}: ${STAGE(cfg.grade)}</legend><div class="grades">${Array.from({length:12},(_,i)=>`<button id="g-${i+1}" data-k="grade" data-v="${i+1}" aria-label="Grade ${i+1}" aria-pressed="${cfg.grade===i+1}">${i+1}</button>`).join('')}</div></fieldset>${topicPicker()}${opt('size','Tiles on the board'+(cfg.topics.length<4?' (choose 4 or more topics to unlock every size)':''),[16,24,32,40].map(v=>[v,''+v,PLAN[v][2]>cfg.topics.length]))}${opt('timed','Timer',[[true,cfg.grade<4?'60 seconds':'30 seconds'],[false,'No timer']])}<div class="row"><button class="go" id="start" ${cfg.topics.length?'':'disabled'}>Start game</button><button id="cancel">Cancel</button></div>`,to)}
+function topicPicker(){const gs=[...new Set(ALL.map(k=>TOPICS[k].g))];return`<fieldset class="tp"><legend>Topics: ${cfg.topics.length} of ${ALL.length} chosen</legend><div class="row"><button id="tschool">School topics</button><button id="tfun">Fun topics</button><button id="tall">Everything</button><button id="tnone">Clear</button></div>${gs.map(g=>`<h3>${g}</h3><div class="row">${ALL.filter(k=>TOPICS[k].g===g).map(k=>`<button id="tp-${k}" data-tp="${k}" aria-pressed="${cfg.topics.includes(k)}">${TOPICS[k].n}</button>`).join('')}</div>`).join('')}</fieldset>`}
+function setup(to){fitSize();const y=dlg.scrollTop;setTimeout(()=>{dlg.scrollTop=to?y:0});show(`<h2>Set up a new game</h2>${opt('n','How many teams?',[2,3,4,5,6,7,8].map(v=>[v,''+v]))}<fieldset><legend>Team names</legend><div class="names">${names.slice(0,cfg.n).map((v,i)=>`<label>${pet(i)}<input id="tn${i}" data-tn="${i}" maxlength="18" aria-label="Team ${i+1} name" placeholder="${NAMES[i]}" value="${esc(v)}"></label>`).join('')}</div></fieldset><fieldset class="tp"><legend>${about(cfg.grade)}. Fun topics: ${HARD(cfg.grade).toLowerCase()}.</legend><div class="grades">${Array.from({length:12},(_,i)=>`<button id="g-${i+1}" data-k="grade" data-v="${i+1}" aria-label="Grade ${i+1}" aria-pressed="${cfg.grade===i+1}">${i+1}</button>`).join('')}</div></fieldset>${topicPicker()}${opt('size','Tiles on the board'+(cfg.topics.length<4?' (choose 4 or more topics to unlock every size)':''),[16,24,32,40].map(v=>[v,''+v,PLAN[v][2]>cfg.topics.length]))}${opt('timed','Timer',[[true,cfg.grade<4?'60 seconds (120 for words and sorting)':'30 seconds (60 for words and sorting)'],[false,'No timer']])}<p id="fresh" role="status">${cfg.topics.length?`${newLeft()} new questions left for these topics at or near this level${cfg.topics.includes('maths')?', plus fresh maths sums':''}. Every game uses new ones. If these topics run out, new questions from other topics join in.`:'Choose at least one topic.'}</p><div class="row"><button class="go" id="start" ${cfg.topics.length?'':'disabled'}>Start game</button><button id="cancel">Cancel</button><button id="forget" ${turnNo?'':'disabled'}>Reset used questions</button></div>`,to)}
 
 const front=$('cover'),going=()=>S.tiles.some(t=>t.open)&&S.tiles.some(t=>!t.open)||S.cur!==null;
 function cover(on){front.hidden=!on;for(const e of document.querySelectorAll('header,main'))e.inert=on;$('resume').hidden=!going();if(on)$('play').focus({preventScroll:true})}
@@ -805,13 +1143,15 @@ $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 let D=null,skip=0;
 $('box').addEventListener('click',e=>{if(skip)return;const b=e.target.closest('button'),t=S.tiles[S.cur],x=b?.dataset||{};
 if(x.tp){cfg.topics=ALL.filter(k=>cfg.topics.includes(k)!==(k===x.tp));return setup(b.id)}
-if(b?.id==='tall'||b?.id==='tnone'){cfg.topics=b.id==='tall'?ALL:[];return setup(b.id)}
+const set={tall:ALL,tnone:[],tschool:SCHOOL,tfun:PLAY}[b?.id];if(set){cfg.topics=set;return setup(b.id)}
 if(x.k){cfg[x.k]=JSON.parse(x.v);return setup(b.id)}
-if(b?.id==='start'){deal(names.map(n=>n.trim()));return cover(false)}if(b?.id==='cancel')return dlg.close();if(b?.id==='music')return AC?hush():play();if(b?.id==='setup'){hush();return askNew()}if(b?.id==='next')return next();
+if(b?.id==='start'){deal(names.map(n=>n.trim()));
+// Every question on this board now counts as used, opened or not, so the next game is all new
+for(const t of S.tiles)if(t.id)seen[t.id]=++turnNo;keepSeen();return cover(false)}if(b?.id==='cancel')return dlg.close();if(b?.id==='forget'){seen={};turnNo=0;keepSeen();return setup('start')}if(b?.id==='music')return AC?hush():play();if(b?.id==='setup'){hush();return askNew()}if(b?.id==='next')return next();if(b?.id==='award')return finish(1,'Points added by the teacher.');
 if(!t||S.done)return;
 if(x.a){t.pick=t.o[+x.a];return finish(t.pick===t.d[1],(t.pick===t.d[1]?'':`The answer is ${t.d[1]}. `)+t.d[5])}
 if(x.l)return letter(+x.l);
-if(b?.id==='undo'){t.p.pop();return tile('undo')}if(b?.id==='wipe'){t.p=[];return tile()}if(b?.id==='pass')return finish(0,`The word is ${t.d[0]}.`);
+if(b?.id==='undo'){t.p.pop();return tile('undo')}if(b?.id==='wipe'){t.p=[];return tile()}if(b?.id==='pass'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to skip (no points)';return}return finish(0,`You skipped it. The word was ${t.d[0]}.`)}
 if(x.c){t.sel=t.left[+x.c];return tile()}
 const n=e.target.closest('.bin');if(n&&t.sel)drop(t.sel,n.dataset.b)});
 $('box').addEventListener('keydown',e=>{const t=S.tiles[S.cur];if(!front.hidden||e.target.tagName==='INPUT'||t?.k!=='w'||S.done||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Backspace'){t.p.pop();tile()}else if(/^[a-z]$/i.test(e.key)){const i=t.t.findIndex((l,k)=>l===e.key.toUpperCase()&&!t.p.includes(k));if(i>=0)letter(i)}});
@@ -823,8 +1163,8 @@ addEventListener('pointercancel',()=>{if(D){D=null;if(!S.done)tile()}});
 dlg.addEventListener('cancel',e=>{if(S.cur!==null)e.preventDefault()});
 dlg.addEventListener('close',()=>{if(!dlg.open)hush();if(S.cur!==null&&front.hidden)tile()});
 let last=Date.now();
-setInterval(()=>{const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;if(document.hidden||!front.hidden||!S?.timed||S.cur===null||S.done)return;S.left=Math.max(0,S.left-dt);const b=$('tb');if(b)b.style.width=S.left/TIME*100+'%';if(!S.left){D=null;const t=S.tiles[S.cur];finish(0,'Time is up! '+(t.k==='q'?`The answer is ${t.d[1]}. ${t.d[5]}`:t.k==='w'?`The word is ${t.d[0]}.`:'The right groups are shown above.'))}},100);
-const start=d=>{let s=d?.tiles?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kia-team'))}catch(e){}if(s?.tiles&&s.teams){S=s;TIME=(s.grade||6)<4?60:30;cfg={n:s.n,grade:s.grade||6,topics:s.topics?.filter(k=>TOPICS[k])||ALL,size:s.size,timed:s.timed};draw();if(d?.tiles&&S.cur!==null)tile()}else deal();cover(!d?.tiles)};
+setInterval(()=>{const n=Date.now(),dt=Math.min(.5,(n-last)/1000);last=n;if(document.hidden||!front.hidden||!S?.timed||S.cur===null||S.done)return;S.left=Math.max(0,S.left-dt);const b=$('tb');if(b){b.style.width=S.left/limit()*100+'%';$('ts').textContent=Math.ceil(S.left)}if(!S.left){D=null;const t=S.tiles[S.cur];finish(0,'Time ran out before the answer was finished. '+(t.k==='q'?`The answer is ${t.d[1]}. ${t.d[5]}`:t.k==='w'?`The word is ${t.d[0]}.`:'The right groups are shown above.'))}},100);
+const start=d=>{let s=d?.tiles?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('kia-team'))}catch(e){}if(s?.tiles&&s.teams){S=s;S.teams.forEach((t,i)=>{if(t.name===OLD[i]||['DELULU SCISORS','CHESE CAKE'].includes(t.name))t.name=NAMES[i]});TIME=(s.grade||6)<4?60:30;cfg={n:s.n,grade:s.grade||6,topics:s.topics?.filter(k=>TOPICS[k])||ALL,size:s.size,timed:s.timed};draw();if(d?.tiles&&S.cur!==null)tile()}else deal();cover(!d?.tiles)};
 // On a website (such as GitHub Pages), save a copy for offline play
 try{if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.snapshot?.(()=>S);
